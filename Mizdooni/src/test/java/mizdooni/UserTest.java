@@ -45,6 +45,12 @@ public class UserTest {
     {
        assertFalse(user.checkReserved(restaurant));
     }
-    
+    @Test
+    void check_reserved_before_now()
+    {
+        Reservation new_reservation= new Reservation(user, restaurant,null, LocalDateTime.now().plusDays(-1));
+        user.addReservation(new_reservation);
+        assertTrue(user.checkReserved(restaurant));
+    }
     
 }
