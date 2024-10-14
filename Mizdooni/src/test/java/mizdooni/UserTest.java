@@ -31,7 +31,6 @@ public class UserTest {
     @Test 
     void add_new_reservation()
     {
-    
         assertEquals(user.getReservations().size(), 1);
         assertEquals(user.getReservations().get(0), reservation);
     }
