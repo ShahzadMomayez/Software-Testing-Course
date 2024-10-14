@@ -3,6 +3,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.time.LocalDateTime;
+
+import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,15 +20,13 @@ public class UserTest {
     @BeforeEach
     void before_each()
     {
+        LocalDateTime reservationTime = LocalDateTime.now();
+        reservationTime = reservationTime.plusHours(1);
+
         user = new User("Hatef", "EOT-x", "hatef.1382@gmail.com", null, Role.client);
         restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null,"the symbol of Capitalism", null, null);
-        reservation = new Reservation(user, restaurant, null, null);
+        reservation = new Reservation(user, restaurant, null, reservationTime);
         user.addReservation(reservation);
-    }
-    @Test
-    void testTest()
-    {
-        System.out.println("Hi Iam Test Running");
     }
     @Test 
     void add_new_reservation()
@@ -40,5 +41,11 @@ public class UserTest {
         assertTrue(user.checkPassword("EOT-x"));
         assertFalse(user.checkPassword("Java"));
     }
- 
+    @Test
+    void check_reserved_test_reserved_one_day_after_now()
+    {
+       assertFalse(user.checkReserved(restaurant));
+    }
+    
+    
 }
