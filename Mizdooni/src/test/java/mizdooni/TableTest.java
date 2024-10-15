@@ -68,5 +68,16 @@ public class TableTest {
        assertEquals(table1.getTableNumber(),77);
     }
 
+    @Test
+    public void successfully_get_the_seat_number_of_not_reserved_table(){
+        assertEquals(table1.getSeatsNumber(), 4);
+    }
+
+   
+
 }
 
+/* @Test
+    public void successfully_get_the_seat_number_of_reserved_table(){
+
+    } */
