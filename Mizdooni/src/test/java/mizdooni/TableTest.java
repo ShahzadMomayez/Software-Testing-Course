@@ -61,7 +61,12 @@ public class TableTest {
        assertEquals(table1.getTableNumber(),55);
     }
 
-
+    @Test
+    public void successfully_change_the_reserved_table_number(){
+       table1.addReservation(reservation);
+       table1.setTableNumber(77);
+       assertEquals(table1.getTableNumber(),77);
+    }
 
 }
 
