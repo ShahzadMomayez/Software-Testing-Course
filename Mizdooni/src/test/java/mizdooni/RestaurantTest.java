@@ -11,6 +11,7 @@ import mizdooni.model.User;
 import mizdooni.model.User.Role;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 
 import java.time.LocalTime;
 
@@ -30,5 +31,16 @@ public class RestaurantTest {
         restaurant.addTable(table);
         assertEquals(restaurant.getTables().size(),1);
         assertEquals(restaurant.getTables().get(0), table);
+    }
+    @Test
+    void get_table_existing_in_restaurant()
+    {
+        Table table1 = new Table(1 , restaurant.getId(),2);
+        Table table2 = new Table(2, restaurant.getId(),4);
+        
+        restaurant.addTable(table1);
+        restaurant.addTable(table2);
+        assertNotNull(restaurant.getTable(table1.getTableNumber()));
+        assertEquals(restaurant.getTable(table1.getTableNumber()),table1);
     }
 }
