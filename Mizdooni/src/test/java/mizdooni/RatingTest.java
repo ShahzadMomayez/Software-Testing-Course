@@ -22,8 +22,14 @@ public class RatingTest {
     }
 
     @Test
+    void test_make_the_star_count_rounded() {
+        rating.overall = 3.12;
+        assertEquals(3, rating.getStarCount());
+    }
+
+    @Test
     void test_get_star_count_above_five() {
-        rating.overall = 6.3;
+        rating.overall = 7.3;
         assertEquals(5, rating.getStarCount());
     }
 }
