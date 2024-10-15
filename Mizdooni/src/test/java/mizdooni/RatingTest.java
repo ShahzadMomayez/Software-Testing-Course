@@ -20,4 +20,10 @@ public class RatingTest {
         rating.overall = 4.7;
         assertEquals(5, rating.getStarCount(), "Rating 4.7 should return 5 stars");
     }
+
+    @Test
+    void test_get_star_count_above_five() {
+        rating.overall = 6.3;
+        assertEquals(5, rating.getStarCount());
+    }
 }
