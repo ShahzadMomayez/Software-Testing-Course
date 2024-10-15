@@ -1,23 +1,28 @@
 package mizdooni;
 
 
-import org.junit.jupiter.api.BeforeAll;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Comparator;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import mizdooni.model.Address;
+import mizdooni.model.Rating;
 import mizdooni.model.Restaurant;
 import mizdooni.model.Review;
 import mizdooni.model.Table;
 import mizdooni.model.User;
-import mizdooni.model.Rating;
 import mizdooni.model.User.Role;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 public class RestaurantTest {
     Restaurant restaurant;
@@ -68,5 +73,25 @@ public class RestaurantTest {
         Review review  = new Review(customer,rating, "Food was good but service was awful", LocalDateTime.now().plusDays(-1));
         restaurant.addReview(review);
         assertEquals(restaurant.getStarCount(), 3);
+    }
+    @Test
+    void there_is_no_duplication_in_table_list()
+    {
+        Table table1 = new Table(1, restaurant.getId(),2);
+        Table table2 = new Table(1, restaurant.getId(),4);
+        Table table3 = new Table(1, restaurant.getId(),6);
+        
+        restaurant.addTable(table1);
+        restaurant.addTable(table2);
+        restaurant.addTable(table3);
+
+        var sorted = restaurant.getTables().stream().sorted(Comparator.comparing(Table::getTableNumber)).collect(Collectors.toList());
+        assertTrue(sorted.size()>=1);
+
+        for (int i = 1 ; i <sorted.size();i++)
+        {
+            assertNotEquals(sorted.get(i).getTableNumber(), sorted.get(i-1).getTableNumber());
+        }
+
     }
 }
