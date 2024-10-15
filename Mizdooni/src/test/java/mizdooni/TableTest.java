@@ -73,11 +73,11 @@ public class TableTest {
         assertEquals(table1.getSeatsNumber(), 4);
     }
 
-   
+    @Test
+    public void successfully_get_the_seat_number_of_reserved_table(){
+        table1.addReservation(reservation);
+        assertEquals(table1.getSeatsNumber(), 4);
+    } 
 
 }
 
-/* @Test
-    public void successfully_get_the_seat_number_of_reserved_table(){
-
-    } */
