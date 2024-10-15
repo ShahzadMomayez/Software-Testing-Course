@@ -20,37 +20,42 @@ public class TableTest {
     private User user;
     private Restaurant restaurant ;
     private Reservation reservation;
-    private Table table;
+    private Table table1;
     private List<Reservation> reservations;
     @BeforeEach
     void before_each()
     {
-        table = new Table(101,201,4);
+        table1 = new Table(101,201,4);
         user = new User("Hatef", "EOT-x", "hatef.1382@gmail.com", null, Role.client);
         restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null,"the symbol of Capitalism", null, null);
-        reservation = new Reservation(user, restaurant, table, null);
+        reservation = new Reservation(user, restaurant, table1, null);
 
     }
 
     @Test
     public void add_new_reservation(){
-        table.addReservation(reservation);
-        assertEquals(table.getReservations().size(), 1);
-        assertEquals(table.getReservations().get(0), reservation);
+        table1.addReservation(reservation);
+        assertEquals(table1.getReservations().size(), 1);
+        assertEquals(table1.getReservations().get(0), reservation);
     }
 
     @Test
     public void test_table_is_not_reserved(){
-        assertFalse(table.isReserved(LocalDateTime.now()));
+        assertFalse(table1.isReserved(LocalDateTime.now()));
     }
 
-
+    
     @Test 
-    public void get_table_number(){       
-        assertEquals(table.getTableNumber(), 101);
+    public void successfully_get_table_number_which_is_not_reserved(){       
+        assertEquals(table1.getTableNumber(), 101);
     }
 
-
+    @Test
+    public void successfully_get_table_number_which_is_reserved(){
+        table1.addReservation(reservation);
+        assertEquals(table1.getTableNumber(), 101);
+    }
 
 
 }
+
