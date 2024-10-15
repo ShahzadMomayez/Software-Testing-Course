@@ -1,4 +1,5 @@
-read -p "Enter First comit: " commit
-git add . 
-git commit -m $commit
-git push
+
+
+
+git add -A
+git commit -m "$1"
