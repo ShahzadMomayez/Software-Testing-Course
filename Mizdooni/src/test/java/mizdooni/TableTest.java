@@ -33,7 +33,7 @@ public class TableTest {
     }
 
     @Test
-    public void add_new_reservation(){
+    public void successfully_add_new_reservation(){
         table1.addReservation(reservation);
         assertEquals(table1.getReservations().size(), 1);
         assertEquals(table1.getReservations().get(0), reservation);
@@ -43,7 +43,6 @@ public class TableTest {
     public void test_table_is_not_reserved(){
         assertFalse(table1.isReserved(LocalDateTime.now()));
     }
-
     
     @Test 
     public void successfully_get_table_number_which_is_not_reserved(){       
@@ -55,6 +54,13 @@ public class TableTest {
         table1.addReservation(reservation);
         assertEquals(table1.getTableNumber(), 101);
     }
+
+    @Test
+    public void successfully_change_the_not_reserved_table_number(){
+       table1.setTableNumber(55);
+       assertEquals(table1.getTableNumber(),55);
+    }
+
 
 
 }
