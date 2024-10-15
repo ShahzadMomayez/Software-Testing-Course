@@ -1,5 +1,23 @@
 package mizdooni;
 
-public class RatingTest {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import mizdooni.model.Rating;
+
+public class RatingTest {
+    private Rating rating;
+
+    @BeforeEach
+    void before_each() {
+        rating = new Rating();
+    }
+
+    @Test
+    void test_get_star_count_below_five() {
+        rating.overall = 4.7;
+        assertEquals(5, rating.getStarCount(), "Rating 4.7 should return 5 stars");
+    }
 }

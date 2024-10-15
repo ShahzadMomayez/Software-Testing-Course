@@ -22,13 +22,15 @@ public class TableTest {
     private Reservation reservation;
     private Table table1;
     private List<Reservation> reservations;
+    LocalDateTime reservationTime = LocalDateTime.now();
     @BeforeEach
     void before_each()
     {
+        
         table1 = new Table(101,201,4);
         user = new User("Hatef", "EOT-x", "hatef.1382@gmail.com", null, Role.client);
         restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null,"the symbol of Capitalism", null, null);
-        reservation = new Reservation(user, restaurant, table1, null);
+        reservation = new Reservation(user, restaurant, table1, reservationTime);
 
     }
 
