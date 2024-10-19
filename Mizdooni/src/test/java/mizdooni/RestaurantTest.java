@@ -13,6 +13,7 @@ import java.util.Comparator;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
+import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -93,5 +94,10 @@ public class RestaurantTest {
             assertNotEquals(sorted.get(i).getTableNumber(), sorted.get(i-1).getTableNumber());
         }
 
+    }
+    @After
+    void remove_test_tail()
+    {
+        restaurant  = null;
     }
 }

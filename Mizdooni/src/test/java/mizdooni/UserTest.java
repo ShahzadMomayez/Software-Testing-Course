@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.LocalDateTime;
 
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -52,5 +53,11 @@ public class UserTest {
         user.addReservation(new_reservation);
         assertTrue(user.checkReserved(restaurant));
     }
-    
+    @After
+    void remove_test_tail()
+    {
+        user = null;
+        restaurant  = null;
+        reservation = null;
+    }
 }
