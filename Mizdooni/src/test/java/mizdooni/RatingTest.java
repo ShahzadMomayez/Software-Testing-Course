@@ -2,6 +2,7 @@ package mizdooni;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -31,5 +32,11 @@ public class RatingTest {
     void test_get_star_count_above_five() {
         rating.overall = 7.3;
         assertEquals(5, rating.getStarCount());
+    }
+
+     @After
+    void remove_test_tail()
+    {
+        rating  = null;
     }
 }

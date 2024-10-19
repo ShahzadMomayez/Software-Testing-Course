@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -80,6 +81,8 @@ public class TableTest {
         table1.addReservation(reservation);
         assertEquals(table1.getSeatsNumber(), 4);
     } 
+
+    
 
 }
 
