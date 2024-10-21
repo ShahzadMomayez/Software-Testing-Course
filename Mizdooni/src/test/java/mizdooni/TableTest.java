@@ -30,7 +30,7 @@ public class TableTest {
         table = new Table(101,201,4);
         user = new User("Hatef", "EOT-x", "hatef.1382@gmail.com", null, Role.client);
         restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null,"the symbol of Capitalism", null, null);
-        reservation = new Reservation(user, restaurant, table1, reservationTime);
+        reservation = new Reservation(user, restaurant, table, reservationTime);
     }
 
     @Test
