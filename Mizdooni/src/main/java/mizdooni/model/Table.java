@@ -40,4 +40,6 @@ public class Table {
     public List<Reservation> getReservations() {
         return reservations;
     }
+
+    
 }

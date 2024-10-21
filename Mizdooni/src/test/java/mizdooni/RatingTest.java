@@ -34,7 +34,7 @@ public class RatingTest {
         assertEquals(5, rating.getStarCount());
     }
 
-     @After
+    @After
     void remove_test_tail()
     {
         rating  = null;
