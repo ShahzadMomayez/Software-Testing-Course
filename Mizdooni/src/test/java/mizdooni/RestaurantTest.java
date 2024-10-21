@@ -95,6 +95,12 @@ public class RestaurantTest {
         }
 
     }
+    @Test 
+    void max_seat_test_restaurant_without_table()
+    {
+        assertEquals(restaurant.getMaxSeatsNumber(),0);
+    }
+    
     @After
     void remove_test_tail()
     {
