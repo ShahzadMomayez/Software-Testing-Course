@@ -37,7 +37,7 @@ public class RestaurantTest {
         restaurant = new Restaurant("Rospe", manager, "Fast Food ", startTime, endTime,"I have no idea about this ", new Address("Iran","Tehran","Kargar"), null);
     }
     @Test
-    void table_adding_rightly()
+    void adding_table_successfully()
     {
         Table table = new Table(1 , restaurant.getId(),2);
         restaurant.addTable(table);
@@ -45,7 +45,7 @@ public class RestaurantTest {
         assertEquals(restaurant.getTables().get(0), table);
     }
     @Test
-    void get_table_existing()
+    void get_existing_table_correctly()
     {
         Table table1 = new Table(1 , restaurant.getId(),2);
         Table table2 = new Table(2, restaurant.getId(),4);
@@ -56,7 +56,7 @@ public class RestaurantTest {
         assertEquals(restaurant.getTable(table1.getTableNumber()),table1);
     }
     @Test
-    void get_table_not_existing()
+    void get_not_existing_table_returns_null()
     {
         Table table1 = new Table(1 , restaurant.getId(),2);
         Table table2 = new Table(2, restaurant.getId(),4);
@@ -65,7 +65,7 @@ public class RestaurantTest {
         assertNull(restaurant.getTable(5));
     }
     @Test 
-    void add_review_testing()
+    void add_review_star_count_test()
     {
         User customer = new User("Shahzad", "1234", "something.1234@test.com", null, Role.client);
         Rating rating  = new Rating();
@@ -78,7 +78,7 @@ public class RestaurantTest {
         assertEquals(restaurant.getStarCount(), 3);
     }
     @Test
-    void there_is_no_duplication_in_table_list()
+    void adding_table_with_same_id_check_no_duplication()
     {
         Table table1 = new Table(1, restaurant.getId(),2);
         Table table2 = new Table(1, restaurant.getId(),4);
@@ -98,17 +98,19 @@ public class RestaurantTest {
 
     }
     @Test 
-    void max_seat_test_restaurant_without_table()
+    void get_max_seats_from_restaurant_without_table_returns_zero()
     {
         assertEquals(restaurant.getMaxSeatsNumber(),0);
     }
     @ParameterizedTest
     @CsvSource ({
-        "4, 5 , 6 , 6 ",
-        "3 , 3 ,2 ,3 ",
-        "7 , 5 , 5 ,7"
+        "4, 5, 6, 6 ",
+        "3, 3, 2, 3 ",
+        "7, 5, 5, 7",
+        "0, 0, 0, 0",
+        "-1, -1, -2, -1"
     })
-    void max_seat_test(int seats1 , int seats2 , int seats3 , int expected)
+    void get_max_seat_returns_expected(int seats1 , int seats2 , int seats3 , int expected)
     {
         Table table1 = new Table(1 , restaurant.getId() , seats1);
         Table table2 = new Table(1 , restaurant.getId() , seats2);
