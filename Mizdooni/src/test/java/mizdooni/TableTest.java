@@ -19,77 +19,77 @@ import mizdooni.model.Table;
 
 public class TableTest {
     private User user;
-    private Restaurant restaurant ;
+    private Restaurant restaurant;
     private Reservation reservation;
     private Table table;
-    private List<Reservation> reservations;
     LocalDateTime reservationTime = LocalDateTime.now();
+
     @BeforeEach
-    void before_each()
-    {      
-        table = new Table(101,201,4);
+    void before_each() {
+        table = new Table(101, 201, 4);
         user = new User("Hatef", "EOT-x", "hatef.1382@gmail.com", null, Role.client);
-        restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null,"the symbol of Capitalism", null, null);
+        restaurant = new Restaurant("Mac Donald", user, "Fast Food", null, null, "the symbol of Capitalism", null,
+                null);
         reservation = new Reservation(user, restaurant, table, reservationTime);
     }
 
     @Test
-    public void successfully_add_new_reservation(){
+    public void add_new_reservation_successfully() {
         table.addReservation(reservation);
         assertEquals(table.getReservations().size(), 1);
         assertEquals(table.getReservations().get(0), reservation);
     }
 
     @Test
-    public void test_table_is_not_reserved(){
+    public void table_is_reserved_returns_false() {
         assertFalse(table.isReserved(LocalDateTime.now()));
     }
-    
-    @Test 
-    public void successfully_get_table_number_which_is_not_reserved(){       
-        assertEquals(table.getTableNumber(), 101);
+
+    @Test
+    public void table_is_reserved_returns_true() {
+        LocalDateTime time = LocalDateTime.now();
+        Reservation reservation2 = new Reservation(user, restaurant, table, time);
+        table.addReservation(reservation2);
+        assertTrue(table.isReserved(time));
+
     }
 
     @Test
-    public void successfully_get_table_number_which_is_reserved(){
+    public void successfully_get_table_number_which_is_reserved() {
         table.addReservation(reservation);
         assertEquals(table.getTableNumber(), 101);
     }
 
     @Test
-    public void successfully_change_the_not_reserved_table_number(){
-       table.setTableNumber(55);
-       assertEquals(table.getTableNumber(),55);
+    public void successfully_change_the_not_reserved_table_number() {
+        table.setTableNumber(55);
+        assertEquals(table.getTableNumber(), 55);
     }
 
     @Test
-    public void successfully_change_the_reserved_table_number(){
-       table.addReservation(reservation);
-       table.setTableNumber(77);
-       assertEquals(table.getTableNumber(),77);
+    public void successfully_change_the_reserved_table_number() {
+        table.addReservation(reservation);
+        table.setTableNumber(77);
+        assertEquals(table.getTableNumber(), 77);
     }
 
     @Test
-    public void successfully_get_the_seat_number_of_not_reserved_table(){
+    public void successfully_get_the_seat_number_of_not_reserved_table() {
         assertEquals(table.getSeatsNumber(), 4);
     }
 
     @Test
-    public void successfully_get_the_seat_number_of_reserved_table(){
+    public void successfully_get_the_seat_number_of_reserved_table() {
         table.addReservation(reservation);
         assertEquals(table.getSeatsNumber(), 4);
-    } 
+    }
+
     @After
-    void remove_test_tail()
-    {
-        table  = null;
+    void remove_test_tail() {
+        table = null;
         user = null;
         restaurant = null;
         reservation = null;
     }
 
-    
-    
-
 }
-
