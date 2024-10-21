@@ -16,6 +16,8 @@ import java.util.stream.Collectors;
 import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import mizdooni.model.Address;
 import mizdooni.model.Rating;
@@ -100,7 +102,22 @@ public class RestaurantTest {
     {
         assertEquals(restaurant.getMaxSeatsNumber(),0);
     }
-    
+    @ParameterizedTest
+    @CsvSource ({
+        "4, 5 , 6 , 6 ",
+        "3 , 3 ,2 ,3 ",
+        "7 , 5 , 5 ,7"
+    })
+    void max_seat_test(int seats1 , int seats2 , int seats3 , int expected)
+    {
+        Table table1 = new Table(1 , restaurant.getId() , seats1);
+        Table table2 = new Table(1 , restaurant.getId() , seats2);
+        Table table3 = new Table(1 , restaurant.getId() , seats3);
+        restaurant.addTable(table3);
+        restaurant.addTable(table1);
+        restaurant.addTable(table2);
+        assertEquals(restaurant.getMaxSeatsNumber(), expected);
+    }
     @After
     void remove_test_tail()
     {
