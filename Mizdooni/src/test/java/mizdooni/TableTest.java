@@ -85,7 +85,7 @@ public class TableTest {
     }
 
     @After
-    void remove_test_tail() {
+    public void remove_test_tail() {
         table = null;
         user = null;
         restaurant = null;

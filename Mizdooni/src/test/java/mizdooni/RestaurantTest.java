@@ -38,7 +38,7 @@ public class RestaurantTest {
     }
 
     @Test
-    void adding_table_successfully() {
+    public void adding_table_successfully() {
         Table table = new Table(1, restaurant.getId(), 2);
         restaurant.addTable(table);
         assertEquals(restaurant.getTables().size(), 1);
@@ -123,7 +123,7 @@ public class RestaurantTest {
     }
 
     @After
-    void remove_test_tail() {
+    public void remove_test_tail() {
         restaurant = null;
     }
 }

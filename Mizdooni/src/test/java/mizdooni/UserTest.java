@@ -1,8 +1,8 @@
 package mizdooni;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
 
@@ -62,7 +62,7 @@ public class UserTest {
     }
 
     @After
-    void remove_test_tail() {
+    public void remove_test_tail() {
         user = null;
         restaurant = null;
         reservation = null;

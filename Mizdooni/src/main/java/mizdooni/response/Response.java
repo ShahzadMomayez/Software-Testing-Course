@@ -8,6 +8,7 @@ import mizdooni.response.serializer.HttpStatusSerializer;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -36,5 +37,17 @@ public class Response {
 
     public static Response ok(String message, Object data) {
         return new Response(HttpStatus.OK, message, true, null, data);
+    }
+    @Override
+    public boolean equals(Object o) {
+        // Step 1: Check if the current instance is compared to itself
+        if (this == o) return true;
+
+        // Step 2: Check if the object is an instance of Person
+        if (o == null || getClass() != o.getClass()) return false;
+
+        // Step 3: Cast the object and compare fields
+        Response response = (Response) o;
+        return response.success==this.success && (Objects.equals(this.message, response.message));
     }
 }
