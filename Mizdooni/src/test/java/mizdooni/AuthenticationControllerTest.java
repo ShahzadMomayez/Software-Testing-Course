@@ -7,6 +7,7 @@ import mizdooni.exceptions.InvalidUsernameFormat;
 import mizdooni.model.Address;
 import mizdooni.model.User;
 import mizdooni.response.Response;
+import mizdooni.response.ResponseException;
 import mizdooni.service.UserService;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,8 +22,7 @@ import org.springframework.http.HttpStatus;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -45,7 +45,7 @@ public class AuthenticationControllerTest {
     }
 
     @Test
-    public void login_test_successfully() {
+    public void login_returnsOk_whenCredentialsAreValid() {
         // Arrange
         when(userService.login("hatef", "EOT-x")).thenReturn(true);
 
@@ -58,7 +58,7 @@ public class AuthenticationControllerTest {
 
     }
     @Test
-    public void signup_successfully() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail
+    public void signup_returnsOk_whenParametersAreValid() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail
     {
         Map<String , Object> parms = new HashMap<>();
         parms.put("username", "hatef");
@@ -75,18 +75,33 @@ public class AuthenticationControllerTest {
         assertEquals(response,Response.ok("signup successful"));
     }
     @Test
-    public void logout_successfully()
+    public void logout_returnsOk_whenUserIsLoggedIn()
     {
         when(userService.logout()).thenReturn(true);
         assertEquals(authenticationController.logout(),Response.ok("logout successful"));
 
     }
     @Test
-    public void validate_user_name_that_is_valid_and_not_exists()
+    public void validateUsername_returnsResponseOk_whenUsernameIsValidAndUnique()
     {
         when(userService.usernameExists(USERNAME)).thenReturn(false);
         Response result = authenticationController.validateUsername(USERNAME);
         assertEquals(result,Response.ok("username is available"));
     }
+    @Test
+    public void validateUsername_ThrowsConflict_whenUsernameIsValidAndNotUnique() {
+        // Arrange
+        when(userService.usernameExists(USERNAME)).thenReturn(true);
+
+        // Act & Assert
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.validateUsername(USERNAME);
+        });
+
+        // Additional assertions to verify exception details
+        assertEquals(HttpStatus.CONFLICT, exception.getStatus());
+        assertEquals("username already exists", exception.getMessage());
+    }
+
 
 }
