@@ -110,6 +110,6 @@ public class AuthenticationControllerTest {
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
         assertEquals("invalid username format", exception.getMessage());
     }
-
+    //TODO please add three same test as above for email
 
 }
