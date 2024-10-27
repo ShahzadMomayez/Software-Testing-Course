@@ -1,6 +1,11 @@
 package mizdooni;
 
 import mizdooni.controllers.AuthenticationController;
+import mizdooni.exceptions.DuplicatedUsernameEmail;
+import mizdooni.exceptions.InvalidEmailFormat;
+import mizdooni.exceptions.InvalidUsernameFormat;
+import mizdooni.model.Address;
+import mizdooni.model.User;
 import mizdooni.response.Response;
 import mizdooni.service.UserService;
 import org.junit.Assert;
@@ -17,8 +22,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class AuthenticationControllerTest {
@@ -28,7 +33,11 @@ public class AuthenticationControllerTest {
 
     @InjectMocks
     private AuthenticationController authenticationController;
-
+    static private String USERNAME= "hatef";
+    static private String PASWORD= "EOT-x";
+    static private String EMAIL= "hatef.1382@gmail.com";
+    static private User.Role ROLE = User.Role.client;
+    static private Address ADDRES= new Address("Iran","Tehran",null);
     @BeforeEach
     void setup() {
         // Note: With JUnit 5 and @ExtendWith, this step should be unnecessary.
@@ -36,7 +45,7 @@ public class AuthenticationControllerTest {
     }
 
     @Test
-    public void login_test() {
+    public void login_test_successfully() {
         // Arrange
         when(userService.login("hatef", "EOT-x")).thenReturn(true);
 
@@ -47,5 +56,22 @@ public class AuthenticationControllerTest {
         Response response = authenticationController.login(myMap);
         Assert.assertEquals(response , new Response(HttpStatus.OK, "login successful", true, null, null));
 
+    }
+    @Test
+    public void signup_successfully() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail
+    {
+        Map<String , Object> parms = new HashMap<>();
+        parms.put("username", "hatef");
+        parms.put("password", "EOT-x");
+        parms.put("email" , "hatef.1382@gmail.com");
+        parms.put("role", "client");
+        Map<String,String> addr = new HashMap<>();
+        addr.put("country", "Iran");
+        addr.put("city", "Tehran");
+        parms.put("address" , addr);
+        doNothing().when(userService).signup(anyString(),anyString(),anyString(),any(Address.class),any(User.Role.class));
+        when(userService.login(USERNAME,PASWORD)).thenReturn(true);
+        var response = authenticationController.signup(parms);
+        assertEquals(response,Response.ok("signup successful"));
     }
 }

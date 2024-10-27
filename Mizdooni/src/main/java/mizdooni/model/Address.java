@@ -22,4 +22,18 @@ public class Address {
     public String getStreet() {
         return street;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        // Step 1: Check if the current instance is compared to itself
+        if (this == o) return true;
+
+        // Step 2: Check if the object is an instance of Person
+        if (o == null || getClass() != o.getClass()) return false;
+
+        // Step 3: Cast the object and compare fields
+        Address address = (Address) o;
+        return address.country.equals(country) && address.city.equals(city) && address.street.equals(street);
+    }
+
 }
