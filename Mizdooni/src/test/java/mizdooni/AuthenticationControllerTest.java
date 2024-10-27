@@ -74,4 +74,19 @@ public class AuthenticationControllerTest {
         var response = authenticationController.signup(parms);
         assertEquals(response,Response.ok("signup successful"));
     }
+    @Test
+    public void logout_successfully()
+    {
+        when(userService.logout()).thenReturn(true);
+        assertEquals(authenticationController.logout(),Response.ok("logout successful"));
+
+    }
+    @Test
+    public void validate_user_name_that_is_valid_and_not_exists()
+    {
+        when(userService.usernameExists(USERNAME)).thenReturn(false);
+        Response result = authenticationController.validateUsername(USERNAME);
+        assertEquals(result,Response.ok("username is available"));
+    }
+
 }
