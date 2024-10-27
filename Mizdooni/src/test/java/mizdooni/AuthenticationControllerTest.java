@@ -90,17 +90,25 @@ public class AuthenticationControllerTest {
     }
     @Test
     public void validateUsername_ThrowsConflict_whenUsernameIsValidAndNotUnique() {
-        // Arrange
         when(userService.usernameExists(USERNAME)).thenReturn(true);
 
-        // Act & Assert
         ResponseException exception = assertThrows(ResponseException.class, () -> {
             authenticationController.validateUsername(USERNAME);
         });
 
-        // Additional assertions to verify exception details
         assertEquals(HttpStatus.CONFLICT, exception.getStatus());
         assertEquals("username already exists", exception.getMessage());
+    }
+    @Test
+    public void validateUsername_ThrowsBADREQUEST_whenUsernameIsValidAndNotUnique()
+    {
+
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.validateUsername("H*3&^asds");
+        });
+
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
+        assertEquals("invalid username format", exception.getMessage());
     }
 
 
