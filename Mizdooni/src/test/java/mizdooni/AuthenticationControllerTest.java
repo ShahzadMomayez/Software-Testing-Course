@@ -33,11 +33,11 @@ public class AuthenticationControllerTest {
 
     @InjectMocks
     private AuthenticationController authenticationController;
-    static private String USERNAME= "hatef";
-    static private String PASWORD= "EOT-x";
-    static private String EMAIL= "hatef.1382@gmail.com";
-    static private User.Role ROLE = User.Role.client;
-    static private Address ADDRES= new Address("Iran","Tehran",null);
+    static private final String USERNAME= "hatef";
+    static private final String PASSWORD= "EOT-x";
+    static private final String EMAIL= "hatef.1382@gmail.com";
+    static private final User.Role ROLE = User.Role.client;
+    static private final Address ADDRESS= new Address("Iran","Tehran",null);
     @BeforeEach
     void setup() {
         // Note: With JUnit 5 and @ExtendWith, this step should be unnecessary.
@@ -46,7 +46,7 @@ public class AuthenticationControllerTest {
 
     @Test
     public void login_returnsOk_whenCredentialsAreValid() {
-        // Arrange
+
         when(userService.login("hatef", "EOT-x")).thenReturn(true);
 
         Map<String, String> myMap = new HashMap<>();
@@ -58,19 +58,47 @@ public class AuthenticationControllerTest {
 
     }
     @Test
+    public void login_throwUNAUTHORIZED_whenUserAreNotSignedUp()
+    {
+        Map<String, String> parms = new HashMap<>();
+        parms.put("username", USERNAME);
+        parms.put("password", PASSWORD);
+
+        when(userService.login(USERNAME,PASSWORD)).thenReturn(false);
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.login(parms);
+        });
+        assertEquals(exception.getMessage(), "invalid username or password");
+        assertEquals(exception.getStatus(),HttpStatus.UNAUTHORIZED) ;
+   }
+   @Test
+   public void login_throwsBADREQUEST_whenUsernameIsNotExists()
+   {
+       Map<String, String> parms = new HashMap<>();
+
+       parms.put("password", PASSWORD);
+
+       ResponseException exception = assertThrows(ResponseException.class, () -> {
+           authenticationController.login(parms);
+       });
+       assertEquals(exception.getMessage(), "parameters missing");
+       assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST) ;
+   }
+   //TODO same above test when password is not exists
+    @Test
     public void signup_returnsOk_whenParametersAreValid() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail
     {
         Map<String , Object> parms = new HashMap<>();
-        parms.put("username", "hatef");
-        parms.put("password", "EOT-x");
-        parms.put("email" , "hatef.1382@gmail.com");
+        parms.put("username", USERNAME);
+        parms.put("password", PASSWORD);
+        parms.put("email" , EMAIL);
         parms.put("role", "client");
         Map<String,String> addr = new HashMap<>();
         addr.put("country", "Iran");
         addr.put("city", "Tehran");
         parms.put("address" , addr);
         doNothing().when(userService).signup(anyString(),anyString(),anyString(),any(Address.class),any(User.Role.class));
-        when(userService.login(USERNAME,PASWORD)).thenReturn(true);
+        when(userService.login(USERNAME,PASSWORD)).thenReturn(true);
         var response = authenticationController.signup(parms);
         assertEquals(response,Response.ok("signup successful"));
     }
