@@ -1,4 +1,73 @@
 package mizdooni;
 
+import mizdooni.controllers.ReservationController;
+import mizdooni.exceptions.*;
+import mizdooni.model.*;
+import mizdooni.response.Response;
+import mizdooni.service.ReservationService;
+import mizdooni.service.RestaurantService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.internal.matchers.Equality;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.Assert;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
 public class ReservationControllerTest {
+    @Mock
+    RestaurantService restaurantService;
+    @Mock
+    ReservationService reservationService;
+    @InjectMocks
+    ReservationController reservationController;
+    User manager;
+    User customer;
+    Restaurant restaurant;
+    Address address;
+    Table reservedTable;
+    @BeforeEach
+    public void setup()
+    {
+        address = new Address("Iran","Tehran","Enghelab");
+        manager = new User("hot-f", "EOT-x","hatef.1382@gmail.com",address, User.Role.manager);
+        customer = new User("Shahzad", "EOT-x","someemail.somewte.com",address, User.Role.client);
+        restaurant = new Restaurant("mewo",manager,"Mewo2",
+                LocalTime.now(),LocalTime.now().minusHours(-10),
+                "mewo mewo mewo",address , "");
+        reservedTable = new Table(2, restaurant.getId(),2);
+
+    }
+    @Test
+    public void addReservation_returnsOK_when()  throws UserNotFound, ManagerReservationNotAllowed, InvalidWorkingTime, RestaurantNotFound, TableNotFound,
+            DateTimeInThePast, ReservationNotInOpenTimes
+    {
+
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
+        Reservation reservation = new Reservation(customer,restaurant,reservedTable, LocalDateTime.now().minusHours(-2));
+        when(reservationService.reserveTable(restaurant.getId(),2,LocalDateTime.parse("2024-10-28 10:30", DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")))).thenReturn(reservation);
+        Map<String,String> parms = new HashMap<>();
+        parms.put("people","2");
+        parms.put("datetime","2024-10-28 10:30");
+
+        Response response  = reservationController.addReservation(restaurant.getId(),parms);
+        assertEquals(response,Response.ok("reservation done"));
+
+
+    }
+
 }

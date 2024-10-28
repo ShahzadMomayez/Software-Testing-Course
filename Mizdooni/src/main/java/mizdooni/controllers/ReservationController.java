@@ -22,7 +22,7 @@ import static mizdooni.controllers.ControllerUtils.*;
 @LoginRequired
 public class ReservationController {
     @Autowired
-    private RestaurantService restaurantService;
+        private RestaurantService restaurantService;
     @Autowired
     private ReservationService reserveService;
 
@@ -94,7 +94,7 @@ public class ReservationController {
 
         try {
             Reservation reservation = reserveService.reserveTable(restaurantId, people, datetime);
-            return Response.ok("reservation done", reservation);
+                return Response.ok("reservation done", reservation);
         } catch (Exception ex) {
             throw new ResponseException(HttpStatus.BAD_REQUEST, ex);
         }

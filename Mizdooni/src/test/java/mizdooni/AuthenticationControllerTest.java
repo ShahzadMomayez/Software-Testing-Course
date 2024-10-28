@@ -40,8 +40,7 @@ public class AuthenticationControllerTest {
     static private final Address ADDRESS= new Address("Iran","Tehran",null);
     @BeforeEach
     void setup() {
-        // Note: With JUnit 5 and @ExtendWith, this step should be unnecessary.
-        // MockitoAnnotations.openMocks(this);
+
     }
 
     @Test
