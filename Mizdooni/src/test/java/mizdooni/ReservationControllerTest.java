@@ -4,6 +4,7 @@ import mizdooni.controllers.ReservationController;
 import mizdooni.exceptions.*;
 import mizdooni.model.*;
 import mizdooni.response.Response;
+import mizdooni.response.ResponseException;
 import mizdooni.service.ReservationService;
 import mizdooni.service.RestaurantService;
 import org.junit.jupiter.api.BeforeEach;
@@ -95,19 +96,31 @@ public class ReservationControllerTest {
 
     }
     @Test
-    public void cancelReservation_returnsOk_when_userHasLoggedInAndHasReservation() throws UserNotFound, ReservationNotFound, ReservationCannotBeCancelled
+    public void cancelReservation_returnsOk_whenUserHasLoggedInAndHasReservation() throws UserNotFound, ReservationNotFound, ReservationCannotBeCancelled
     {
         doNothing().when(reservationService).cancelReservation(2);
         assertInstanceOf(Response.class, reservationController.cancelReservation(2));
     }
     @Test
-    public void getAva()   throws RestaurantNotFound, DateTimeInThePast, BadPeopleNumber
+    public void getAvailableTimes_returnsOk_when() throws RestaurantNotFound, DateTimeInThePast, BadPeopleNumber
     {
         when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
         when(reservationService.getAvailableTimes(restaurant.getId(),2, LocalDate.parse("2024-12-12", DateTimeFormatter.ofPattern("yyyy-MM-dd")))).thenReturn(null);
         var res = reservationController.getAvailableTimes(restaurant.getId() , 2, "2024-12-12");
         assertInstanceOf(Response.class,res);
     }
+    @Test
+    public void cancelReservation_throws_whenUserHasNotLoggedInOrHasReservation() throws UserNotFound, ReservationNotFound, ReservationCannotBeCancelled
+    {
+//        doNothing().when(reservationService).cancelReservation(2);
+        doThrow(new RuntimeException("User not found"))
+                .when(reservationService).cancelReservation(restaurant.getId());
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reservationController.cancelReservation(restaurant.getId());
+        });
+    }
+    //TODO
+
 
 
 }
