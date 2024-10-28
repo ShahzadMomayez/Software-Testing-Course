@@ -14,8 +14,10 @@ import org.mockito.Mock;
 import org.mockito.internal.matchers.Equality;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.junit.Assert;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -69,5 +71,16 @@ public class ReservationControllerTest {
 
 
     }
+    @Test
+    public void getReservation() throws RestaurantNotFound, UserNotManager, InvalidManagerRestaurant, TableNotFound
+    {
+        Reservation reservation = new Reservation(customer,restaurant,reservedTable, LocalDateTime.now().minusHours(-2));
+
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
+        when(reservationService.getReservations(restaurant.getId(),reservedTable.getTableNumber(), LocalDate.parse("2024-11-10", DateTimeFormatter.ofPattern("yyyy-MM-dd")))).thenReturn(null);
+        var result = reservationController.getReservations(restaurant.getId(),reservedTable.getTableNumber(),"2024-11-10");
+        assertInstanceOf(Response.class,result);
+    }
+
 
 }
