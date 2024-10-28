@@ -11,10 +11,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+
 import org.mockito.internal.matchers.Equality;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.junit.Assert;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
@@ -27,6 +30,8 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -72,7 +77,7 @@ public class ReservationControllerTest {
 
     }
     @Test
-    public void getReservation() throws RestaurantNotFound, UserNotManager, InvalidManagerRestaurant, TableNotFound
+    public void getReservation_returnInstanceOfResponse_when_everyThingsValid() throws RestaurantNotFound, UserNotManager, InvalidManagerRestaurant, TableNotFound
     {
         Reservation reservation = new Reservation(customer,restaurant,reservedTable, LocalDateTime.now().minusHours(-2));
 
@@ -80,6 +85,28 @@ public class ReservationControllerTest {
         when(reservationService.getReservations(restaurant.getId(),reservedTable.getTableNumber(), LocalDate.parse("2024-11-10", DateTimeFormatter.ofPattern("yyyy-MM-dd")))).thenReturn(null);
         var result = reservationController.getReservations(restaurant.getId(),reservedTable.getTableNumber(),"2024-11-10");
         assertInstanceOf(Response.class,result);
+    }
+    @Test
+    public void getCustomerReservations_returnsInstanceOfResponse_when()throws UserNotFound, UserNoAccess
+    {
+        when(reservationService.getCustomerReservations(customer.getId())).thenReturn(null);
+        var result= reservationController.getCustomerReservations(customer.getId());
+        assertInstanceOf(Response.class , result);
+
+    }
+    @Test
+    public void cancelReservation_returnsOk_when_userHasLoggedInAndHasReservation() throws UserNotFound, ReservationNotFound, ReservationCannotBeCancelled
+    {
+        doNothing().when(reservationService).cancelReservation(2);
+        assertInstanceOf(Response.class, reservationController.cancelReservation(2));
+    }
+    @Test
+    public void getAva()   throws RestaurantNotFound, DateTimeInThePast, BadPeopleNumber
+    {
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
+        when(reservationService.getAvailableTimes(restaurant.getId(),2, LocalDate.parse("2024-12-12", DateTimeFormatter.ofPattern("yyyy-MM-dd")))).thenReturn(null);
+        var res = reservationController.getAvailableTimes(restaurant.getId() , 2, "2024-12-12");
+        assertInstanceOf(Response.class,res);
     }
 
 
