@@ -10,6 +10,8 @@ import mizdooni.service.ReviewService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 
@@ -44,6 +46,7 @@ public class ReviewControllerTest {
     User customer;
     Restaurant restaurant;
     Address address;
+    Map<String, Object> parms;
     Table reservedTable;
     @BeforeEach
     public void setup()
@@ -55,6 +58,14 @@ public class ReviewControllerTest {
                 LocalTime.now(),LocalTime.now().minusHours(-10),
                 "mewo mewo mewo",address , "");
         reservedTable = new Table(2, restaurant.getId(),2);
+        parms= new HashMap<>();
+        parms.put("comment", "mewo");
+        Map<String, Number> ratingMap = new HashMap<>();
+        ratingMap.put("food", 2.3);
+        ratingMap.put("service", 5.2);
+        ratingMap.put("ambiance", 3.2);
+        ratingMap.put("overall", 4.3);
+        parms.put("rating", ratingMap);
 
     }
     @Test
@@ -93,18 +104,90 @@ public class ReviewControllerTest {
     {
 
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
-        doNothing().when(reviewService).addReview(anyInt(), any(Rating.class),anyString());
-        Map<String , Object > parms = new HashMap<>();
-        parms.put("comment", "mewo");
-        Map<String, Number> ratingMap = new HashMap<>();
-        ratingMap.put("food", 2.3);
-        ratingMap.put("service", 5.2);
-        ratingMap.put("ambiance", 3.2);
-        ratingMap.put("overall", 4.3);
-        parms.put("rating", ratingMap);
+        doNothing().when(reviewService).addReview(anyInt() , any(Rating.class),anyString());
         assertDoesNotThrow(() -> {
             reviewController.addReview(restaurant.getId(),parms);
         });
     }
+    @Test
+    public void addReview_ThrowsException_when_restaurantIsNull()   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
+    {
 
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(null);
+        Map<String , Object > parms = new HashMap<>();
+
+        var exception = assertThrows(ResponseException.class , ()->
+                {
+                    reviewController.addReview(restaurant.getId(),parms);
+                }
+        );
+        assertEquals(exception.getMessage(), "restaurant not found" );
+        assertEquals(exception.getStatus(),HttpStatus.NOT_FOUND);
+    }
+    @Test
+    public void addReview_ThrowsException_when_restaurantIsNotInDataBase(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
+    {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doThrow(new RestaurantNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class),anyString());
+        var exception = assertThrows(ResponseException.class , ()->
+                {
+                    reviewController.addReview(restaurant.getId(),parms);
+                }
+        );
+        assertEquals(exception.getMessage(),"Restaurant not found." );
+        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
+    }
+    @Test
+    public void addReview_ThrowsException_when_UserIsNotValid(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doThrow(new UserNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
+        var exception = assertThrows(ResponseException.class, () ->
+                {
+                    reviewController.addReview(restaurant.getId(), parms);
+                }
+        );
+        assertEquals(exception.getMessage(), "User not found.");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+    }
+    @Test
+    public void addReview_ThrowsException_when_MangerReviewing(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doThrow(new UserNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
+        var exception = assertThrows(ResponseException.class, () ->
+                {
+                    reviewController.addReview(restaurant.getId(), parms);
+                }
+        );
+        assertEquals(exception.getMessage(), "User not found.");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+    }
+    @Test
+    public void addReview_ThrowsException_when_InvalidReviewRating(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doThrow(new InvalidReviewRating("")).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
+        var exception = assertThrows(ResponseException.class, () ->
+                {
+                    reviewController.addReview(restaurant.getId(), parms);
+                }
+        );
+        assertEquals(exception.getMessage(), "Review rating parameter <> out of range.");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+    }
+    @Test
+    public void addReview_ThrowsException_when_UserHasNotReserved ( ) throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doThrow(new UserHasNotReserved()).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
+        var exception = assertThrows(ResponseException.class, () ->
+                {
+                    reviewController.addReview(restaurant.getId(), parms);
+                }
+        );
+        assertEquals(exception.getMessage(), "User cannot review a restaurant without reserving a table first.");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+    }
 }
