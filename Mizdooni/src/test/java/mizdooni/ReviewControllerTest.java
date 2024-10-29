@@ -1,12 +1,10 @@
 package mizdooni;
 
 import mizdooni.controllers.ReviewController;
-import mizdooni.exceptions.RestaurantNotFound;
-import mizdooni.model.Address;
-import mizdooni.model.Restaurant;
-import mizdooni.model.Table;
-import mizdooni.model.User;
+import mizdooni.exceptions.*;
+import mizdooni.model.*;
 import mizdooni.response.Response;
+import mizdooni.response.ResponseException;
 import mizdooni.service.RestaurantService;
 import mizdooni.service.ReviewService;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,13 +12,24 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+
+import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+import  mizdooni.model.Rating;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 
+import static org.mockito.ArgumentMatchers.any;
 import java.time.LocalTime;
+import java.util.HashMap;
+import java.util.Map;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -56,6 +65,46 @@ public class ReviewControllerTest {
         when(reviewService.getReviews(anyInt(),anyInt())).thenReturn(null);
         Response result = reviewController.getReviews(restaurant.getId(),2);
         assertNotNull(result);
+    }
+    @Test
+    public void getReview_throwsBadRequest_whenRestaurantIsNull()
+    {
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(null);
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reviewController.getReviews(restaurant.getId() , 2);
+        });
+        assertEquals(exception.getMessage(), "restaurant not found" );
+        assertEquals(exception.getStatus(),HttpStatus.NOT_FOUND);
+    }
+    @Test
+    public void getReview_throwsBadRequest_whenRestaurantIsNotInDataSet()  throws RestaurantNotFound
+    {
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
+        doThrow(new RestaurantNotFound()).when(reviewService).getReviews(restaurant.getId(),2);
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reviewController.getReviews(restaurant.getId() , 2);
+        });
+        assertEquals(exception.getMessage(), "Restaurant not found." );
+        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
+    }
+
+    @Test
+    public void addReview_returnsOk_when_UserIsValidAndClientAndReservedAndRestaurantIsValid()   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
+    {
+
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+        doNothing().when(reviewService).addReview(anyInt(), any(Rating.class),anyString());
+        Map<String , Object > parms = new HashMap<>();
+        parms.put("comment", "mewo");
+        Map<String, Number> ratingMap = new HashMap<>();
+        ratingMap.put("food", 2.3);
+        ratingMap.put("service", 5.2);
+        ratingMap.put("ambiance", 3.2);
+        ratingMap.put("overall", 4.3);
+        parms.put("rating", ratingMap);
+        assertDoesNotThrow(() -> {
+            reviewController.addReview(restaurant.getId(),parms);
+        });
     }
 
 }
