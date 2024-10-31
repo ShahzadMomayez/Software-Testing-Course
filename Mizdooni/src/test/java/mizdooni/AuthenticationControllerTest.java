@@ -137,6 +137,34 @@ public class AuthenticationControllerTest {
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
         assertEquals("invalid username format", exception.getMessage());
     }
+    @Test
+    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndHasDotInFirstPartAndUnique()
+    {
+        when(userService.emailExists(EMAIL)).thenReturn(false);
+
+        var response = authenticationController.validateEmail(EMAIL);
+
+        assertEquals(response , Response.ok("email not registered"));
+    }
+    @Test
+    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndUnique()
+    {
+        when(userService.emailExists("hatef@gmail.com")).thenReturn(false);
+
+        var response = authenticationController.validateEmail("hatef@gmail.com");
+
+        assertEquals(response , Response.ok("email not registered"));
+    }
+    @Test
+    public void validateEmail_ThrowException_whenEmailFormatIsNotTrue()
+    {
+        var exception = assertThrows(ResponseException.class , ()->
+        {
+            authenticationController.validateEmail("af?`12\":");
+        });
+        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(),"invalid email format");
+    }
     //TODO please add three same test as above for email
 
 }
