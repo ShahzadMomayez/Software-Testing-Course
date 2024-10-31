@@ -13,6 +13,8 @@ import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -34,11 +36,12 @@ public class AuthenticationControllerTest {
 
     @InjectMocks
     private AuthenticationController authenticationController;
-    static private final String USERNAME= "hatef";
-    static private final String PASSWORD= "EOT-x";
-    static private final String EMAIL= "hatef.1382@gmail.com";
+    static private final String USERNAME = "hatef";
+    static private final String PASSWORD = "EOT-x";
+    static private final String EMAIL = "hatef.1382@gmail.com";
     static private final User.Role ROLE = User.Role.client;
-    static private final Address ADDRESS= new Address("Iran","Tehran",null);
+    static private final Address ADDRESS = new Address("Iran", "Tehran", null);
+
     @BeforeEach
     void setup() {
 
@@ -54,82 +57,127 @@ public class AuthenticationControllerTest {
         myMap.put("password", "EOT-x");
 
         Response response = authenticationController.login(myMap);
-        Assert.assertEquals(response , new Response(HttpStatus.OK, "login successful", true, null, null));
+        Assert.assertEquals(response, new Response(HttpStatus.OK, "login successful", true, null, null));
 
     }
+
     @Test
-    public void login_throwsException_whenPasswordIsNotExist()
-    {
+    public void login_throwsException_whenPasswordIsNotExist() {
         Map<String, String> myMap = new HashMap<>();
         myMap.put("username", "hatef");
-        var exception = assertThrows(ResponseException.class,()->
+        var exception = assertThrows(ResponseException.class, () ->
         {
             authenticationController.login(myMap);
         });
-        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
-        assertEquals(exception.getMessage(),"parameters missing");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "parameters missing");
     }
 
     @Test
-    public void login_throwUNAUTHORIZED_whenUserAreNotSignedUp()
-    {
+    public void login_throwUNAUTHORIZED_whenUserAreNotSignedUp() {
         Map<String, String> parms = new HashMap<>();
         parms.put("username", USERNAME);
         parms.put("password", PASSWORD);
 
-        when(userService.login(USERNAME,PASSWORD)).thenReturn(false);
+        when(userService.login(USERNAME, PASSWORD)).thenReturn(false);
         ResponseException exception = assertThrows(ResponseException.class, () -> {
             authenticationController.login(parms);
         });
         assertEquals(exception.getMessage(), "invalid username or password");
-        assertEquals(exception.getStatus(),HttpStatus.UNAUTHORIZED) ;
-   }
-   @Test
-   public void login_throwsBADREQUEST_whenUsernameIsNotExists()
-   {
-       Map<String, String> parms = new HashMap<>();
+        assertEquals(exception.getStatus(), HttpStatus.UNAUTHORIZED);
+    }
 
-       parms.put("password", PASSWORD);
-
-       ResponseException exception = assertThrows(ResponseException.class, () -> {
-           authenticationController.login(parms);
-       });
-       assertEquals(exception.getMessage(), "parameters missing");
-       assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST) ;
-   }
-   //TODO same above test when password is not exists
     @Test
-    public void signup_returnsOk_whenParametersAreValid() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail
-    {
-        Map<String , Object> parms = new HashMap<>();
-        parms.put("username", USERNAME);
+    public void login_throwsBADREQUEST_whenUsernameIsNotExists() {
+        Map<String, String> parms = new HashMap<>();
+
         parms.put("password", PASSWORD);
-        parms.put("email" , EMAIL);
+
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.login(parms);
+        });
+        assertEquals(exception.getMessage(), "parameters missing");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+    }
+
+    @Test
+    public void signup_returnsOk_whenParametersAreValid() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
+        Map<String, Object> parms = get_params(0);
+        doNothing().when(userService).signup(anyString(), anyString(), anyString(), any(Address.class), any(User.Role.class));
+        when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
+        var response = authenticationController.signup(parms);
+        assertEquals(response, Response.ok("signup successful"));
+    }
+
+    private Map<String, Object> get_params(int mode) {
+        Map<String, Object> parms = new HashMap<>();
+        if (mode != 1)
+            parms.put("username", USERNAME);
+        if (mode != 2)
+            parms.put("password", PASSWORD);
+        if (mode != 3)
+            parms.put("email", EMAIL);
+        if (mode != 4)
+            parms.put("role", "client");
+        if (mode != 5) {
+            Map<String, String> addr = new HashMap<>();
+            addr.put("country", "Iran");
+            addr.put("city", "Tehran");
+            parms.put("address", addr);
+        }
+        return parms;
+    }
+    @ParameterizedTest
+    @CsvSource({
+            "1 ",
+            "2 ",
+            "3",
+            "4",
+            "5"
+    })
+    public void signup_ThrowsBADREQUEST_whenParameterAreMissing(int a)
+    {
+        var parms = get_params(a);
+        var exception = assertThrows(ResponseException.class, () ->
+        {
+            authenticationController.signup(parms);
+        });
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "parameters missing");
+    }
+    @Test
+    public void signup_ThrowsBADREQUEST_whenUserNameIsNotInParams() {
+        Map<String, Object> parms = new HashMap<>();
+
+        parms.put("password", PASSWORD);
+        parms.put("email", EMAIL);
         parms.put("role", "client");
-        Map<String,String> addr = new HashMap<>();
+        Map<String, String> addr = new HashMap<>();
         addr.put("country", "Iran");
         addr.put("city", "Tehran");
-        parms.put("address" , addr);
-        doNothing().when(userService).signup(anyString(),anyString(),anyString(),any(Address.class),any(User.Role.class));
-        when(userService.login(USERNAME,PASSWORD)).thenReturn(true);
-        var response = authenticationController.signup(parms);
-        assertEquals(response,Response.ok("signup successful"));
+        parms.put("address", addr);
+        var exception = assertThrows(ResponseException.class, () ->
+        {
+            authenticationController.signup(parms);
+        });
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "parameters missing");
     }
 
     @Test
-    public void logout_returnsOk_whenUserIsLoggedIn()
-    {
+    public void logout_returnsOk_whenUserIsLoggedIn() {
         when(userService.logout()).thenReturn(true);
-        assertEquals(authenticationController.logout(),Response.ok("logout successful"));
+        assertEquals(authenticationController.logout(), Response.ok("logout successful"));
 
     }
+
     @Test
-    public void validateUsername_returnsResponseOk_whenUsernameIsValidAndUnique()
-    {
+    public void validateUsername_returnsResponseOk_whenUsernameIsValidAndUnique() {
         when(userService.usernameExists(USERNAME)).thenReturn(false);
         Response result = authenticationController.validateUsername(USERNAME);
-        assertEquals(result,Response.ok("username is available"));
+        assertEquals(result, Response.ok("username is available"));
     }
+
     @Test
     public void validateUsername_ThrowsConflict_whenUsernameIsValidAndNotUnique() {
         when(userService.usernameExists(USERNAME)).thenReturn(true);
@@ -141,9 +189,9 @@ public class AuthenticationControllerTest {
         assertEquals(HttpStatus.CONFLICT, exception.getStatus());
         assertEquals("username already exists", exception.getMessage());
     }
+
     @Test
-    public void validateUsername_ThrowsBADREQUEST_whenUsernameIsValidAndNotUnique()
-    {
+    public void validateUsername_ThrowsBADREQUEST_whenUsernameIsValidAndNotUnique() {
 
         ResponseException exception = assertThrows(ResponseException.class, () -> {
             authenticationController.validateUsername("H*3&^asds");
@@ -152,44 +200,44 @@ public class AuthenticationControllerTest {
         assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
         assertEquals("invalid username format", exception.getMessage());
     }
+
     @Test
-    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndHasDotInFirstPartAndUnique()
-    {
+    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndHasDotInFirstPartAndUnique() {
         when(userService.emailExists(EMAIL)).thenReturn(false);
 
         var response = authenticationController.validateEmail(EMAIL);
 
-        assertEquals(response , Response.ok("email not registered"));
+        assertEquals(response, Response.ok("email not registered"));
     }
+
     @Test
-    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndUnique()
-    {
+    public void validateEmail_ReturnsOK_whenEmailIsCorrectAndUnique() {
         when(userService.emailExists("hatef@gmail.com")).thenReturn(false);
 
         var response = authenticationController.validateEmail("hatef@gmail.com");
 
-        assertEquals(response , Response.ok("email not registered"));
+        assertEquals(response, Response.ok("email not registered"));
     }
+
     @Test
-    public void validateEmail_throwException_whenEmailFormatIsNotTrue()
-    {
-        var exception = assertThrows(ResponseException.class , ()->
+    public void validateEmail_throwException_whenEmailFormatIsNotTrue() {
+        var exception = assertThrows(ResponseException.class, () ->
         {
             authenticationController.validateEmail("af?`12\":");
         });
-        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
-        assertEquals(exception.getMessage(),"invalid email format");
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "invalid email format");
     }
+
     @Test
-    public void validateEmail_throwsExceptionWhenEmailIsValidButNotUnique()
-    {
+    public void validateEmail_throwsExceptionWhenEmailIsValidButNotUnique() {
         when(userService.emailExists(EMAIL)).thenReturn(true);
-        var exception = assertThrows(ResponseException.class,()->
+        var exception = assertThrows(ResponseException.class, () ->
         {
             authenticationController.validateEmail(EMAIL);
         });
-        assertEquals(exception.getStatus() , HttpStatus.CONFLICT);
-        assertEquals(exception.getMessage() , "email already registered");
+        assertEquals(exception.getStatus(), HttpStatus.CONFLICT);
+        assertEquals(exception.getMessage(), "email already registered");
     }
 
 }
