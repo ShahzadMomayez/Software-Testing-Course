@@ -58,7 +58,7 @@ public class AuthenticationControllerTest {
 
     }
     @Test
-    public void login_throwsException_whenParametersAreNotComplete()
+    public void login_throwsException_whenPasswordIsNotExist()
     {
         Map<String, String> myMap = new HashMap<>();
         myMap.put("username", "hatef");
