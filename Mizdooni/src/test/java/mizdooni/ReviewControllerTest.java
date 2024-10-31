@@ -10,8 +10,6 @@ import mizdooni.service.ReviewService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 
@@ -69,7 +67,7 @@ public class ReviewControllerTest {
 
     }
     @Test
-    public void getReview_returnsOk_when() throws RestaurantNotFound
+    public void getReview_returnsOk_whenRestaurantAndReviewPageAreValid() throws RestaurantNotFound
     {
 
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
