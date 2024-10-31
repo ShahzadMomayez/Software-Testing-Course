@@ -58,6 +58,19 @@ public class AuthenticationControllerTest {
 
     }
     @Test
+    public void login_throwsException_whenParametersAreNotComplete()
+    {
+        Map<String, String> myMap = new HashMap<>();
+        myMap.put("username", "hatef");
+        var exception = assertThrows(ResponseException.class,()->
+        {
+            authenticationController.login(myMap);
+        });
+        assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(),"parameters missing");
+    }
+
+    @Test
     public void login_throwUNAUTHORIZED_whenUserAreNotSignedUp()
     {
         Map<String, String> parms = new HashMap<>();
@@ -102,6 +115,7 @@ public class AuthenticationControllerTest {
         var response = authenticationController.signup(parms);
         assertEquals(response,Response.ok("signup successful"));
     }
+
     @Test
     public void logout_returnsOk_whenUserIsLoggedIn()
     {
