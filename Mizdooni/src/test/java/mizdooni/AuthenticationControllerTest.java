@@ -19,6 +19,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 //import org.mockito.junit.MockitoExtension;
 
+import java.beans.Transient;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -156,7 +157,7 @@ public class AuthenticationControllerTest {
         assertEquals(response , Response.ok("email not registered"));
     }
     @Test
-    public void validateEmail_ThrowException_whenEmailFormatIsNotTrue()
+    public void validateEmail_throwException_whenEmailFormatIsNotTrue()
     {
         var exception = assertThrows(ResponseException.class , ()->
         {
@@ -165,6 +166,16 @@ public class AuthenticationControllerTest {
         assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
         assertEquals(exception.getMessage(),"invalid email format");
     }
-    //TODO please add three same test as above for email
+    @Test
+    public void validateEmail_throwsExceptionWhenEmailIsValidButNotUnique()
+    {
+        when(userService.emailExists(EMAIL)).thenReturn(true);
+        var exception = assertThrows(ResponseException.class,()->
+        {
+            authenticationController.validateEmail(EMAIL);
+        });
+        assertEquals(exception.getStatus() , HttpStatus.CONFLICT);
+        assertEquals(exception.getMessage() , "email already registered");
+    }
 
 }
