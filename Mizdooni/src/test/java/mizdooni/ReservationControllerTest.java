@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.internal.matchers.Equality;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.junit.Assert;
+import org.springframework.http.HttpStatus;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -128,6 +129,19 @@ public class ReservationControllerTest {
         var result = reservationController.getReservations(restaurant.getId(),reservedTable.getTableNumber(),"");
         assertInstanceOf(Response.class,result);
     }
+    //
+    @Test
+    public void getReservations_throwsBadRequest_whenDateFormatIsInvalid() {
+        when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
+
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reservationController.getReservations(restaurant.getId(), reservedTable.getTableNumber(), "invalid-date");
+        });
+
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "Invalid date format");
+    }
+
 
 
 }
