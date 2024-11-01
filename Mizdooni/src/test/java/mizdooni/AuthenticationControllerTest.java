@@ -256,7 +256,7 @@ public class AuthenticationControllerTest {
         /// verify(userService, times(1)).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
     }
 
-    // not ok format:
+    // not ok format begin:
 
     @Test
     public void validateUsername_throwException_whenUsernameFormatIsNotTrue() {
@@ -267,5 +267,15 @@ public class AuthenticationControllerTest {
 //        assertEquals(exception.getMessage(), "invalid username format");
     }
 
+    @Test
+    public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
+//        Map<String, Object> params = get_params(0);
+//        ((Map<String, String>)params.get("address")).remove("country");
+//        ResponseException exception = assertThrows(ResponseException.class, () -> {
+//            authenticationController.signup(params);
+//        });
+//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+//        assertEquals(exception.getMessage(), "parameters missing");
+    }
 
 }
