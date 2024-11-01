@@ -131,17 +131,32 @@ public class ReservationControllerTest {
     }
     //
     @Test
-    public void getReservations_throwsBadRequest_whenDateFormatIsInvalid() {
+    public void addReservation_throwsBadRequest_whenDateFormatIsInvalid() {
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
 
+        Map<String, String> invalidParams = new HashMap<>();
+        invalidParams.put("people", "2");
+        invalidParams.put("datetime", "invalid-datetime");
+
         ResponseException exception = assertThrows(ResponseException.class, () -> {
-            reservationController.getReservations(restaurant.getId(), reservedTable.getTableNumber(), "invalid-date");
+            reservationController.addReservation(restaurant.getId(), invalidParams);
         });
 
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-        assertEquals(exception.getMessage(), "Invalid date format");
+        assertEquals(exception.getMessage(), "Invalid datetime format");
     }
 
+    @Test
+    public void getCustomerReservations_throwsNotFound_whenCustomerIdIsInvalid() throws UserNotFound {
+        doThrow(new UserNotFound()).when(reservationService).getCustomerReservations(anyInt());
+
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reservationController.getCustomerReservations(-1);
+        });
+
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "User not found");
+    }
 
 
 }
