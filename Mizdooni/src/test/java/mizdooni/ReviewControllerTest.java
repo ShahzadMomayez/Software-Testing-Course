@@ -68,15 +68,16 @@ public class ReviewControllerTest {
         parms.put("rating", ratingMap);
 
     }
+
     @Test
     public void getReview_returnsOk_whenRestaurantAndReviewPageAreValid() throws RestaurantNotFound
     {
-
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
         when(reviewService.getReviews(anyInt(),anyInt())).thenReturn(null);
         Response result = reviewController.getReviews(restaurant.getId(),2);
         assertNotNull(result);
     }
+
     @Test
     public void getReview_throwsBadRequest_whenRestaurantIsNull()
     {
@@ -100,17 +101,17 @@ public class ReviewControllerTest {
     }
 
     @Test
-    public void addReview_returnsOk_when_UserIsValidAndClientAndReservedAndRestaurantIsValid()   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
+    public void addReview_returnsOk_whenUserIsValidAndClientAndReservedAndRestaurantIsValid()   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
     {
-
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
         doNothing().when(reviewService).addReview(anyInt() , any(Rating.class),anyString());
         assertDoesNotThrow(() -> {
             reviewController.addReview(restaurant.getId(),parms);
         });
     }
+
     @Test
-    public void addReviewThrowsBadRequestWhenParamsAreMissing()
+    public void addReview_ThrowsBadRequest_WhenParamsAreMissing()
     {
         parms.remove("comment");
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
@@ -120,6 +121,7 @@ public class ReviewControllerTest {
         });
         assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
     }
+
     @Test
     public void addReview_ThrowsException_when_restaurantIsNull()   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
     {
@@ -135,10 +137,10 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(), "restaurant not found" );
         assertEquals(exception.getStatus(),HttpStatus.NOT_FOUND);
     }
+
     @Test
     public void addReview_ThrowsException_whenRestaurantIsNotInDataBase(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved
     {
-
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
         doThrow(new RestaurantNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class),anyString());
         var exception = assertThrows(ResponseException.class , ()->
@@ -149,9 +151,9 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(),"Restaurant not found." );
         assertEquals(exception.getStatus(),HttpStatus.BAD_REQUEST);
     }
+
     @Test
     public void addReview_ThrowsException_whenUserIsNotValid(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
-
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
         doThrow(new UserNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
         var exception = assertThrows(ResponseException.class, () ->
@@ -162,8 +164,9 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(), "User not found.");
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
     }
+
     @Test
-    public void addReview_ThrowsException_when_MangerReviewing(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
+    public void addReview_ThrowsException_whenMangerReviewing(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
 
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
         doThrow(new UserNotFound()).when(reviewService).addReview(anyInt(), any(Rating.class), anyString());
@@ -175,6 +178,7 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(), "User not found.");
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
     }
+
     @Test
     public void addReview_ThrowsException_when_InvalidReviewRating(  )   throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
 
@@ -188,6 +192,7 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(), "Review rating parameter <> out of range.");
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
     }
+
     @Test
     public void addReview_ThrowsException_when_UserHasNotReserved ( ) throws UserNotFound, ManagerCannotReview, RestaurantNotFound, InvalidReviewRating, UserHasNotReserved {
 

@@ -60,11 +60,11 @@ public class ReservationControllerTest {
         reservedTable = new Table(2, restaurant.getId(),2);
 
     }
+
     @Test
     public void addReservation_returnsOK_when()  throws UserNotFound, ManagerReservationNotAllowed, InvalidWorkingTime, RestaurantNotFound, TableNotFound,
             DateTimeInThePast, ReservationNotInOpenTimes
     {
-
         when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
         Reservation reservation = new Reservation(customer,restaurant,reservedTable, LocalDateTime.now().minusHours(-2));
         when(reservationService.reserveTable(restaurant.getId(),2,LocalDateTime.parse("2024-10-28 10:30", DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")))).thenReturn(reservation);
@@ -74,9 +74,8 @@ public class ReservationControllerTest {
 
         Response response  = reservationController.addReservation(restaurant.getId(),parms);
         assertEquals(response,Response.ok("reservation done"));
-
-
     }
+
     @Test
     public void getReservation_returnInstanceOfResponse_when_everyThingsValid() throws RestaurantNotFound, UserNotManager, InvalidManagerRestaurant, TableNotFound
     {
