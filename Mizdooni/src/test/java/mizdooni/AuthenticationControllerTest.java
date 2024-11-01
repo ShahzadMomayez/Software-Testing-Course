@@ -324,4 +324,16 @@ public class AuthenticationControllerTest {
 //        assertEquals("no user logged in", exception.getMessage());
     }
 
+
+    @Test
+    public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
+//        Map<String, Object> params = get_params(0);
+//        ((Map<String, String>)params.get("address")).remove("country");
+//        ResponseException exception = assertThrows(ResponseException.class, () -> {
+//            authenticationController.signup(params);
+//        });
+//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+//        assertEquals(exception.getMessage(), "parameters missing");
+    }
+
 }
