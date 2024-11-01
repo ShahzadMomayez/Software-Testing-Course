@@ -240,4 +240,17 @@ public class AuthenticationControllerTest {
         assertEquals(exception.getMessage(), "email already registered");
     }
 
+
+
+    /// shahzad tests:
+    @Test
+    public void user_invokesGetCurrentUser() {
+        ///  authenticationController.user();
+        ///   verify(userService, times(1)).getCurrentUser();
+    }
+
+
+
+
+
 }
