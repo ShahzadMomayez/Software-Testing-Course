@@ -109,10 +109,10 @@ public class ReservationControllerTest {
         var res = reservationController.getAvailableTimes(restaurant.getId() , 2, "2024-12-12");
         assertInstanceOf(Response.class,res);
     }
+
     @Test
     public void cancelReservation_throws_whenUserHasNotLoggedInOrHasReservation() throws UserNotFound, ReservationNotFound, ReservationCannotBeCancelled
     {
-//        doNothing().when(reservationService).cancelReservation(2);
         doThrow(new RuntimeException("User not found"))
                 .when(reservationService).cancelReservation(restaurant.getId());
         ResponseException exception = assertThrows(ResponseException.class, () -> {
