@@ -21,9 +21,10 @@ public class ServiceUtils {
     }
 
     public static boolean validateEmail(String email) {
-        String emailFormat = "^\\w+@\\w+\\.\\w+$";
+        String emailFormat = "^\\w+([\\.\\w+])*@\\w+([\\.\\w+])+\\w+$";
         return email.matches(emailFormat);
     }
+
 
     static boolean validateWorkingTime(LocalTime time) {
         return time.getMinute() == 0;

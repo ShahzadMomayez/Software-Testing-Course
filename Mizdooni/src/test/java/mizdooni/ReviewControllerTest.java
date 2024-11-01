@@ -69,7 +69,7 @@ public class ReviewControllerTest {
 
     }
     @Test
-    public void getReview_returnsOk_when() throws RestaurantNotFound
+    public void getReview_returnsOk_whenRestaurantAndReviewPageAreValid() throws RestaurantNotFound
     {
 
         when(restaurantService.getRestaurant(anyInt())).thenReturn(restaurant);
