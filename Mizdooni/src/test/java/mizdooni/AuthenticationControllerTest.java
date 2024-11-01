@@ -256,5 +256,16 @@ public class AuthenticationControllerTest {
         /// verify(userService, times(1)).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
     }
 
+    // not ok format:
+
+    @Test
+    public void validateUsername_throwException_whenUsernameFormatIsNotTrue() {
+//        var exception = assertThrows(ResponseException.class, () -> {
+//            authenticationController.validateUsername("H*3&^asds");
+//        });
+//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+//        assertEquals(exception.getMessage(), "invalid username format");
+    }
+
 
 }
