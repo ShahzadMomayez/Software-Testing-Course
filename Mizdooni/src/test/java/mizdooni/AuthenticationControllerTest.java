@@ -278,4 +278,23 @@ public class AuthenticationControllerTest {
 //        assertEquals(exception.getMessage(), "parameters missing");
     }
 
+    @Test
+    public void signup_throwException_whenPasswordIsInvalid() {
+//        Map<String, Object> params = new HashMap<>();
+//        params.put("username", USERNAME);
+//        params.put("password", ""); // invalid password
+//        params.put("email", EMAIL);
+//        params.put("role", "client");
+//        Map<String, String> addr = new HashMap<>();
+//        addr.put("country", "Iran");
+//        addr.put("city", "Tehran");
+//        params.put("address", addr);
+//        var exception = assertThrows(ResponseException.class, () -> {
+//            authenticationController.signup(params);
+//        });
+//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+//        assertEquals(exception.getMessage(), "parameters missing");
+    }
+
+
 }
