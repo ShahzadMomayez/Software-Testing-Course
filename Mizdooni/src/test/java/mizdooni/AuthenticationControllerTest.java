@@ -295,6 +295,20 @@ public class AuthenticationControllerTest {
 //        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
 //        assertEquals(exception.getMessage(), "parameters missing");
     }
+    /////////////// not ok format until here*****
 
+    @Test
+    public void signupAndLogin_reflectsInGetCurrentUser() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
+//****** note:  Verify state changes after a successful signup() and login() combo (check if getCurrentUser() reflects the new user).
+//
+//        Map<String, Object> params = get_params(0);
+//        doNothing().when(userService).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
+//        when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
+//        User user = new User(USERNAME, EMAIL, ROLE, ADDRESS);
+//        when(userService.getCurrentUser()).thenReturn(user);
+//        authenticationController.signup(params);
+//        Response response = authenticationController.user();
+//        assertEquals(response, Response.ok("current user", user));
+    }
 
 }
