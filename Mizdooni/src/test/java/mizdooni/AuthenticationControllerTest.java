@@ -285,26 +285,14 @@ public class AuthenticationControllerTest {
 
     @Test
     public void logout_resetsCurrentUser() {
-//        when(userService.logout()).thenReturn(true);
-//        authenticationController.logout();
-//        when(userService.getCurrentUser()).thenReturn(null);
-//        ResponseException exception = assertThrows(ResponseException.class, () -> {
-//            authenticationController.user();
-//        });
-//        assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
-//        assertEquals("no user logged in", exception.getMessage());
+        when(userService.logout()).thenReturn(true);
+        authenticationController.logout();
+        when(userService.getCurrentUser()).thenReturn(null);
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.user();
+        });
+        assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
+        assertEquals("no user logged in", exception.getMessage());
     }
-
-
-//    @Test
-//    public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
-////        Map<String, Object> params = get_params(0);
-////        ((Map<String, String>)params.get("address")).remove("country");
-////        ResponseException exception = assertThrows(ResponseException.class, () -> {
-////            authenticationController.signup(params);
-////        });
-////        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-////        assertEquals(exception.getMessage(), "parameters missing");
-//    }
 
 }
