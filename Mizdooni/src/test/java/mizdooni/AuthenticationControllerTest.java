@@ -249,8 +249,12 @@ public class AuthenticationControllerTest {
         ///   verify(userService, times(1)).getCurrentUser();
     }
 
-
-
+    @Test
+    public void signup_callsSignupWithCorrectParams() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
+        /// Map<String, Object> params = get_params(0);
+        ///   authenticationController.signup(params);
+        /// verify(userService, times(1)).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
+    }
 
 
 }
