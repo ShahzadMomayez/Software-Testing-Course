@@ -40,7 +40,7 @@ public class AuthenticationControllerTest {
     static private final String PASSWORD = "EOT-x";
     static private final String EMAIL = "hatef.1382@gmail.com";
     static private final User.Role ROLE = User.Role.client;
-    static private final Address ADDRESS = new Address("Iran", "Tehran", null);
+    static private final Address ADDRESS = new Address("Iran", "Tehran", "new");
 
     @BeforeEach
     void setup() {
@@ -155,6 +155,7 @@ public class AuthenticationControllerTest {
         Map<String, String> addr = new HashMap<>();
         addr.put("country", "Iran");
         addr.put("city", "Tehran");
+        addr.put("street" , "new");
         parms.put("address", addr);
         var exception = assertThrows(ResponseException.class, () ->
         {
@@ -191,7 +192,7 @@ public class AuthenticationControllerTest {
     }
 
     @Test
-    public void validateUsername_ThrowsBADREQUEST_whenUsernameIsValidAndNotUnique() {
+    public void validateUsername_throwBAD_REQUEST_whenUsernameFormatIsNotTrue() {
 
         ResponseException exception = assertThrows(ResponseException.class, () -> {
             authenticationController.validateUsername("H*3&^asds");
@@ -252,54 +253,21 @@ public class AuthenticationControllerTest {
         verify(userService, times(1)).getCurrentUser();
     }
 
-    @Test
-    public void signup_callsSignupWithCorrectParams() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
-        /// Map<String, Object> params = get_params(0);
-        ///   authenticationController.signup(params);
-        /// verify(userService, times(1)).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
-    }
+
 
     // not ok format begin:
 
-    @Test
-    public void validateUsername_throwException_whenUsernameFormatIsNotTrue() {
-//        var exception = assertThrows(ResponseException.class, () -> {
-//            authenticationController.validateUsername("H*3&^asds");
-//        });
-//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-//        assertEquals(exception.getMessage(), "invalid username format");
-    }
 
     @Test
     public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
-//        Map<String, Object> params = get_params(0);
-//        ((Map<String, String>)params.get("address")).remove("country");
-//        ResponseException exception = assertThrows(ResponseException.class, () -> {
-//            authenticationController.signup(params);
-//        });
-//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-//        assertEquals(exception.getMessage(), "parameters missing");
+        Map<String, Object> params = get_params(0);
+        ((Map<String, String>)params.get("address")).remove("country");
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.signup(params);
+        });
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "parameters missing");
     }
-
-    @Test
-    public void signup_throwException_whenPasswordIsInvalid() {
-//        Map<String, Object> params = new HashMap<>();
-//        params.put("username", USERNAME);
-//        params.put("password", ""); // invalid password
-//        params.put("email", EMAIL);
-//        params.put("role", "client");
-//        Map<String, String> addr = new HashMap<>();
-//        addr.put("country", "Iran");
-//        addr.put("city", "Tehran");
-//        params.put("address", addr);
-//        var exception = assertThrows(ResponseException.class, () -> {
-//            authenticationController.signup(params);
-//        });
-//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-//        assertEquals(exception.getMessage(), "parameters missing");
-    }
-    /////////////// not ok format until here*****
-
     @Test
     public void signupAndLogin_reflectsInGetCurrentUser() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
 //****** note:  Verify state changes after a successful signup() and login() combo (check if getCurrentUser() reflects the new user).
