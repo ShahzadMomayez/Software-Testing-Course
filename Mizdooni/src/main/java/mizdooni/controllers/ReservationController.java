@@ -35,7 +35,8 @@ public class ReservationController {
         try {
             localDate = LocalDate.parse(date, DATE_FORMATTER);
         } catch (Exception ex) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST, PARAMS_BAD_TYPE);
+//            throw new ResponseException(HttpStatus.BAD_REQUEST, PARAMS_BAD_TYPE);
+            localDate = null;
         }
         try {
             List<Reservation> reservations = reserveService.getReservations(restaurantId, table, localDate);

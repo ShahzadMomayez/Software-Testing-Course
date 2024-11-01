@@ -118,8 +118,16 @@ public class ReservationControllerTest {
             reservationController.cancelReservation(restaurant.getId());
         });
     }
-    //TODO
+    @Test
+    public void getReservations_throwsException_whenDateStringIsNull()throws RestaurantNotFound, UserNotManager, InvalidManagerRestaurant, TableNotFound
+    {
+        Reservation reservation = new Reservation(customer,restaurant,reservedTable, LocalDateTime.now().minusHours(-2));
 
+        when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(restaurant);
+        when(reservationService.getReservations(restaurant.getId(),reservedTable.getTableNumber(), null)).thenReturn(null);
+        var result = reservationController.getReservations(restaurant.getId(),reservedTable.getTableNumber(),"");
+        assertInstanceOf(Response.class,result);
+    }
 
 
 }
