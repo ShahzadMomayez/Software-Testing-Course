@@ -143,11 +143,11 @@ public class ReservationControllerTest {
         });
 
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-        assertEquals(exception.getMessage(), "Invalid datetime format");
+        assertEquals(exception.getMessage(), "bad parameter type");
     }
 
     @Test
-    public void getCustomerReservations_throwsNotFound_whenCustomerIdIsInvalid() throws UserNotFound {
+    public void getCustomerReservations_throwsNotFound_whenCustomerIdIsInvalid() throws UserNotFound, UserNoAccess {
         doThrow(new UserNotFound()).when(reservationService).getCustomerReservations(anyInt());
 
         ResponseException exception = assertThrows(ResponseException.class, () -> {
@@ -155,7 +155,7 @@ public class ReservationControllerTest {
         });
 
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-        assertEquals(exception.getMessage(), "User not found");
+        assertEquals(exception.getMessage(), "User not found.");
     }
 
 
