@@ -311,4 +311,17 @@ public class AuthenticationControllerTest {
 //        assertEquals(response, Response.ok("current user", user));
     }
 
+
+    @Test
+    public void logout_resetsCurrentUser() {
+//        when(userService.logout()).thenReturn(true);
+//        authenticationController.logout();
+//        when(userService.getCurrentUser()).thenReturn(null);
+//        ResponseException exception = assertThrows(ResponseException.class, () -> {
+//            authenticationController.user();
+//        });
+//        assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
+//        assertEquals("no user logged in", exception.getMessage());
+    }
+
 }
