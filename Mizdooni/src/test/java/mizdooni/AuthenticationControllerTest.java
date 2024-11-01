@@ -128,6 +128,7 @@ public class AuthenticationControllerTest {
         }
         return parms;
     }
+
     @ParameterizedTest
     @CsvSource({
             "1 ",
@@ -136,6 +137,7 @@ public class AuthenticationControllerTest {
             "4",
             "5"
     })
+
     public void signup_ThrowsBADREQUEST_whenParameterAreMissing(int a)
     {
         var parms = get_params(a);
@@ -146,6 +148,7 @@ public class AuthenticationControllerTest {
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
         assertEquals(exception.getMessage(), "parameters missing");
     }
+
     @Test
     public void signup_ThrowsBADREQUEST_whenUserNameIsNotInParams() {
         Map<String, Object> parms = new HashMap<>();
@@ -242,8 +245,6 @@ public class AuthenticationControllerTest {
         assertEquals(exception.getMessage(), "email already registered");
     }
 
-
-
     @Test
     public void user_invokesGetCurrentUser() {
 
@@ -253,10 +254,6 @@ public class AuthenticationControllerTest {
         });
         verify(userService, times(1)).getCurrentUser();
     }
-
-
-
-
 
     @Test
     public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
@@ -268,10 +265,9 @@ public class AuthenticationControllerTest {
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
         assertEquals(exception.getMessage(), "parameters missing");
     }
+
     @Test
     public void signupAndLogin_reflectsInGetCurrentUser() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
-//****** note:  Verify state changes after a successful signup() and login() combo (check if getCurrentUser() reflects the new user).
-
         Map<String, Object> params = get_params(0);
         doNothing().when(userService).signup(anyString(), anyString(), anyString(), any(Address.class), any(User.Role.class));
         when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
@@ -281,7 +277,6 @@ public class AuthenticationControllerTest {
         Response response = authenticationController.user();
         assertEquals(response, Response.ok("current user", user));
     }
-
 
     @Test
     public void logout_resetsCurrentUser() {
@@ -294,5 +289,32 @@ public class AuthenticationControllerTest {
         assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
         assertEquals("no user logged in", exception.getMessage());
     }
+
+    @Test
+    public void signup_ThrowsBADREQUEST_whenUsernameIsEmpty() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
+        // here we Mocked the UserService
+        doThrow(new ResponseException(HttpStatus.BAD_REQUEST, "parameters missing"))
+                .when(userService)
+                .signup(eq(""), anyString(), anyString(), any(Address.class), any(User.Role.class));
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("username", "");
+        params.put("password", PASSWORD);
+        params.put("email", EMAIL);
+        params.put("role", "client");
+        Map<String, String> addr = new HashMap<>();
+        addr.put("country", "Iran");
+        addr.put("city", "Tehran");
+        params.put("address", addr);
+
+        var exception = assertThrows(ResponseException.class, () -> {
+            authenticationController.signup(params);
+        });
+        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+        assertEquals(exception.getMessage(), "parameters missing");
+
+        verify(userService, times(1)).signup(eq(""), anyString(), anyString(), any(Address.class), any(User.Role.class));
+    }
+
 
 }
