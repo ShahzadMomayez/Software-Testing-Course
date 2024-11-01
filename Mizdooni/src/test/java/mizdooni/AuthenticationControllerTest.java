@@ -242,11 +242,14 @@ public class AuthenticationControllerTest {
 
 
 
-    /// shahzad tests:
     @Test
     public void user_invokesGetCurrentUser() {
-        ///  authenticationController.user();
-        ///   verify(userService, times(1)).getCurrentUser();
+
+        assertThrows(ResponseException.class,()->
+        {
+            authenticationController.user();
+        });
+        verify(userService, times(1)).getCurrentUser();
     }
 
     @Test
@@ -325,15 +328,15 @@ public class AuthenticationControllerTest {
     }
 
 
-    @Test
-    public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
-//        Map<String, Object> params = get_params(0);
-//        ((Map<String, String>)params.get("address")).remove("country");
-//        ResponseException exception = assertThrows(ResponseException.class, () -> {
-//            authenticationController.signup(params);
-//        });
-//        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
-//        assertEquals(exception.getMessage(), "parameters missing");
-    }
+//    @Test
+//    public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
+////        Map<String, Object> params = get_params(0);
+////        ((Map<String, String>)params.get("address")).remove("country");
+////        ResponseException exception = assertThrows(ResponseException.class, () -> {
+////            authenticationController.signup(params);
+////        });
+////        assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
+////        assertEquals(exception.getMessage(), "parameters missing");
+//    }
 
 }
