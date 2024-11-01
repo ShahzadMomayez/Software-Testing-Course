@@ -40,7 +40,7 @@ public class AuthenticationControllerTest {
     static private final String PASSWORD = "EOT-x";
     static private final String EMAIL = "hatef.1382@gmail.com";
     static private final User.Role ROLE = User.Role.client;
-    static private final Address ADDRESS = new Address("Iran", "Tehran", "new");
+    static private final Address ADDRESS = new Address("Iran", "Tehran", null);
 
     @BeforeEach
     void setup() {
@@ -123,6 +123,7 @@ public class AuthenticationControllerTest {
             Map<String, String> addr = new HashMap<>();
             addr.put("country", "Iran");
             addr.put("city", "Tehran");
+            addr.put("street","new");
             parms.put("address", addr);
         }
         return parms;
@@ -255,7 +256,6 @@ public class AuthenticationControllerTest {
 
 
 
-    // not ok format begin:
 
 
     @Test
@@ -271,15 +271,15 @@ public class AuthenticationControllerTest {
     @Test
     public void signupAndLogin_reflectsInGetCurrentUser() throws InvalidEmailFormat, InvalidUsernameFormat, DuplicatedUsernameEmail {
 //****** note:  Verify state changes after a successful signup() and login() combo (check if getCurrentUser() reflects the new user).
-//
-//        Map<String, Object> params = get_params(0);
-//        doNothing().when(userService).signup(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
-//        when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
-//        User user = new User(USERNAME, EMAIL, ROLE, ADDRESS);
-//        when(userService.getCurrentUser()).thenReturn(user);
-//        authenticationController.signup(params);
-//        Response response = authenticationController.user();
-//        assertEquals(response, Response.ok("current user", user));
+
+        Map<String, Object> params = get_params(0);
+        doNothing().when(userService).signup(anyString(), anyString(), anyString(), any(Address.class), any(User.Role.class));
+        when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
+        User user = new User(USERNAME, PASSWORD,EMAIL, ADDRESS,ROLE);
+        when(userService.getCurrentUser()).thenReturn(user);
+        authenticationController.signup(params);
+        Response response = authenticationController.user();
+        assertEquals(response, Response.ok("current user", user));
     }
 
 
