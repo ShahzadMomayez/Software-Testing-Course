@@ -79,7 +79,7 @@ public class ReviewControllerTest {
     }
 
     @Test
-    public void getReview_throwsBadRequest_whenRestaurantIsNull()
+    public void getReview_throwsBadRequest_whenRestaurantIdIsNull()
     {
         when(restaurantService.getRestaurant(restaurant.getId())).thenReturn(null);
         ResponseException exception = assertThrows(ResponseException.class, () -> {
@@ -206,4 +206,18 @@ public class ReviewControllerTest {
         assertEquals(exception.getMessage(), "User cannot review a restaurant without reserving a table first.");
         assertEquals(exception.getStatus(), HttpStatus.BAD_REQUEST);
     }
+
+    //
+    @Test
+    public void getReview_throwsNotFound_whenRestaurantIdIsInvalid() {
+        when(restaurantService.getRestaurant(anyInt())).thenThrow(new RestaurantNotFound());
+
+        ResponseException exception = assertThrows(ResponseException.class, () -> {
+            reviewController.getReviews(-1, 2);
+        });
+
+        assertEquals(exception.getStatus(), HttpStatus.NOT_FOUND);
+        assertEquals(exception.getMessage(), "restaurant not found");
+    }
+
 }
