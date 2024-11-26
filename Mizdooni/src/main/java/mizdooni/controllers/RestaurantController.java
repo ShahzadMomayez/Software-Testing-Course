@@ -19,7 +19,7 @@ import java.util.Set;
 import static mizdooni.controllers.ControllerUtils.*;
 
 @RestController
-class RestaurantController {
+public class RestaurantController {
     @Autowired
     private RestaurantService restaurantService;
 
@@ -31,6 +31,7 @@ class RestaurantController {
 
     @GetMapping("/restaurants")
     public Response getRestaurants(@RequestParam int page, RestaurantSearchFilter filter) {
+        System.out.println("lalala");
         try {
             PagedList<Restaurant> restaurants = restaurantService.getRestaurants(page, filter);
             return Response.ok("restaurants listed", restaurants);
@@ -54,7 +55,6 @@ class RestaurantController {
         if (!ControllerUtils.containsKeys(params, "name", "type", "startTime", "endTime", "description", "address")) {
             throw new ResponseException(HttpStatus.BAD_REQUEST, PARAMS_MISSING);
         }
-
         String name, type, description, image;
         LocalTime startTime, endTime;
         Address address;
