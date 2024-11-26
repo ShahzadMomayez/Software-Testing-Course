@@ -195,6 +195,56 @@ class RestaurantControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("bad parameter type"));
     }
+    @Test
+    void testValidateRestaurantNameIsDuplicate() throws Exception {
+        Mockito.when(restaurantService.restaurantExists(anyString())).thenReturn(true);
+        mockMvc.perform(get("/validate/restaurant-name").param("data", ""))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("restaurant name is taken"));
+    }
+    @Test
+    void testGetRestaurantTypesEmpty() throws Exception {
+        Mockito.when(restaurantService.getRestaurantTypes()).thenReturn(Set.of());
+
+        mockMvc.perform(get("/restaurants/types"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("restaurant types"))
+                .andExpect(jsonPath("$.data").isEmpty());
+    }
+    @Test
+    void testGetRestaurantLocationsEmpty() throws Exception {
+        Mockito.when(restaurantService.getRestaurantLocations()).thenReturn(Map.of());
+
+        mockMvc.perform(get("/restaurants/locations"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("restaurant locations"))
+                .andExpect(jsonPath("$.data").isEmpty());
+    }
+    @Test
+    void testAddRestaurantLargeDescription() throws Exception {
+        String largeDescription = "A".repeat(1000);
+        Map<String, Object> requestBody = Map.of(
+                "name", "Large Description Restaurant",
+                "type", "Buffet",
+                "startTime", "09:00",
+                "endTime", "23:00",
+                "description", largeDescription,
+                "image", "imageLink",
+                "address", Map.of("country", "Country", "city", "City", "street", "Street")
+        );
+
+        mockMvc.perform(post("/restaurants")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(requestBody)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("restaurant added"));
+    }
+    @Test
+    void testInvalidEndpoint() throws Exception {
+        mockMvc.perform(get("/nonexistent-endpoint"))
+                .andExpect(status().isNotFound());
+    }
+
 
 
 
