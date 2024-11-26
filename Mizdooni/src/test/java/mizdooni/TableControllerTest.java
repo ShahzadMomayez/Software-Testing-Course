@@ -111,7 +111,7 @@ class TableControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("parameters missing"));
     }
-
+///
     @Test
     void testAddTableInvalidSeatsNumber() throws Exception {
         // Mock behavior
