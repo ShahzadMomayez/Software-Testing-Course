@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.mockito.ArgumentMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
@@ -40,10 +41,10 @@ class RestaurantControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
-    void test()
-    {
+    void test() {
 
     }
+
     @Test
     void testGetRestaurantSuccess() throws Exception {
         int restaurantId = 1;
@@ -59,6 +60,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.data.name").value("Test Restaurant"))
                 .andExpect(jsonPath("$.data.type").value("Fast Food"));
     }
+
     @Test
     void testGetRestaurantsSuccess() throws Exception {
         PagedList<Restaurant> pagedRestaurants = new PagedList<>(
@@ -76,6 +78,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.message").value("restaurants listed"))
                 .andExpect(jsonPath("$.data.pageList[0].name").value("Restaurant A"));
     }
+
     @Test
     void testAddRestaurantSuccess() throws Exception {
         Map<String, Object> requestBody = Map.of(
@@ -105,6 +108,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.message").value("restaurant added"))
                 .andExpect(jsonPath("$.data").value(1));
     }
+
     @Test
     void testValidateRestaurantNameSuccess() throws Exception {
         String name = "Unique Restaurant";
@@ -128,6 +132,7 @@ class RestaurantControllerTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("restaurant name is taken"));
     }
+
     @Test
     void testGetRestaurantTypesSuccess() throws Exception {
         Set<String> types = Set.of("Fast Food", "Fine Dining");
@@ -140,6 +145,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.data").isArray())
                 .andExpect(jsonPath("$.data[0]").value("Fast Food"));
     }
+
     @Test
     void testGetRestaurantLocationsSuccess() throws Exception {
         Map<String, Set<String>> locations = Map.of(
@@ -154,6 +160,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.message").value("restaurant locations"))
                 .andExpect(jsonPath("$.data.CountryA[0]").value("CityA1"));
     }
+
     @Test
     void testGetRestaurantNotFound() throws Exception {
         int restaurantId = 999;
@@ -168,9 +175,7 @@ class RestaurantControllerTest {
     @Test
     void testAddRestaurantMissingParams() throws Exception {
         Map<String, Object> requestBody = Map.of(
-                "name", "Incomplete Restaurant"
-                // Missing other required fields
-        );
+                "name", "Incomplete Restaurant");
 
         mockMvc.perform(post("/restaurants")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -178,6 +183,7 @@ class RestaurantControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("parameters missing"));
     }
+
     @Test
     void testAddRestaurantInvalidTimeFormat() throws Exception {
         Map<String, Object> requestBody = Map.of(
@@ -195,6 +201,7 @@ class RestaurantControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("bad parameter type"));
     }
+
     @Test
     void testValidateRestaurantNameIsDuplicate() throws Exception {
         Mockito.when(restaurantService.restaurantExists(anyString())).thenReturn(true);
@@ -202,6 +209,7 @@ class RestaurantControllerTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("restaurant name is taken"));
     }
+
     @Test
     void testGetRestaurantTypesEmpty() throws Exception {
         Mockito.when(restaurantService.getRestaurantTypes()).thenReturn(Set.of());
@@ -211,6 +219,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.message").value("restaurant types"))
                 .andExpect(jsonPath("$.data").isEmpty());
     }
+
     @Test
     void testGetRestaurantLocationsEmpty() throws Exception {
         Mockito.when(restaurantService.getRestaurantLocations()).thenReturn(Map.of());
@@ -220,6 +229,7 @@ class RestaurantControllerTest {
                 .andExpect(jsonPath("$.message").value("restaurant locations"))
                 .andExpect(jsonPath("$.data").isEmpty());
     }
+
     @Test
     void testAddRestaurantLargeDescription() throws Exception {
         String largeDescription = "A".repeat(1000);
@@ -239,13 +249,12 @@ class RestaurantControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("restaurant added"));
     }
+
     @Test
     void testInvalidEndpoint() throws Exception {
         mockMvc.perform(get("/nonexistent-endpoint"))
                 .andExpect(status().isNotFound());
     }
-
-
 
 
 }
