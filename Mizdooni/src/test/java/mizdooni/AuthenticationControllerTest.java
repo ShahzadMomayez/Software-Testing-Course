@@ -123,7 +123,7 @@ public class AuthenticationControllerTest {
             Map<String, String> addr = new HashMap<>();
             addr.put("country", "Iran");
             addr.put("city", "Tehran");
-            addr.put("street","new");
+            addr.put("street", "new");
             parms.put("address", addr);
         }
         return parms;
@@ -138,8 +138,7 @@ public class AuthenticationControllerTest {
             "5"
     })
 
-    public void signup_ThrowsBADREQUEST_whenParameterAreMissing(int a)
-    {
+    public void signup_ThrowsBADREQUEST_whenParameterAreMissing(int a) {
         var parms = get_params(a);
         var exception = assertThrows(ResponseException.class, () ->
         {
@@ -159,7 +158,7 @@ public class AuthenticationControllerTest {
         Map<String, String> addr = new HashMap<>();
         addr.put("country", "Iran");
         addr.put("city", "Tehran");
-        addr.put("street" , "new");
+        addr.put("street", "new");
         parms.put("address", addr);
         var exception = assertThrows(ResponseException.class, () ->
         {
@@ -248,7 +247,7 @@ public class AuthenticationControllerTest {
     @Test
     public void user_invokesGetCurrentUser() {
 
-        assertThrows(ResponseException.class,()->
+        assertThrows(ResponseException.class, () ->
         {
             authenticationController.user();
         });
@@ -258,7 +257,7 @@ public class AuthenticationControllerTest {
     @Test
     public void signup_ThrowsBADREQUEST_whenAddressFieldsAreInvalid() {
         Map<String, Object> params = get_params(0);
-        ((Map<String, String>)params.get("address")).remove("country");
+        ((Map<String, String>) params.get("address")).remove("country");
         ResponseException exception = assertThrows(ResponseException.class, () -> {
             authenticationController.signup(params);
         });
@@ -271,7 +270,7 @@ public class AuthenticationControllerTest {
         Map<String, Object> params = get_params(0);
         doNothing().when(userService).signup(anyString(), anyString(), anyString(), any(Address.class), any(User.Role.class));
         when(userService.login(USERNAME, PASSWORD)).thenReturn(true);
-        User user = new User(USERNAME, PASSWORD,EMAIL, ADDRESS,ROLE);
+        User user = new User(USERNAME, PASSWORD, EMAIL, ADDRESS, ROLE);
         when(userService.getCurrentUser()).thenReturn(user);
         authenticationController.signup(params);
         Response response = authenticationController.user();
