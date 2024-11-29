@@ -118,5 +118,25 @@ public class TransactionEngineTest {
         Transaction newTransaction = getTransaction(50,1,100);
         Assertions.assertEquals(transactionEngine.addTransactionAndDetectFraud(newTransaction),49900);
     }
+    @Test
+    void addTransactionAndDetectFraud_returns0_whenTransactionHistoryHasAmountOfThreshold()
+    {
+        addSomeTransactionToGetAverageOf200();
+        Transaction transactionEqualThr = getTransaction(48,1,1000);
+        var val1 = transactionEngine.addTransactionAndDetectFraud(transactionEqualThr);
+        Assertions.assertEquals(val1,0);
+        var val2 = transactionEngine.addTransactionAndDetectFraud(getTransaction(50,1,700));
+        Assertions.assertEquals(val2,0);
+    }
+    @Test
+    void  addTransactionAndDetectFraud_returns0_whenNewTransactionHasAmountOfDoubleAvg()
+    {
+        addSomeTransactionToGetAverageOf200();
+        Transaction newTransaction = getTransaction(51,1,400);
+        newTransaction.setDebit(true);
+        var res1 = transactionEngine.addTransactionAndDetectFraud(newTransaction);
+        Assertions.assertEquals(res1 , 0);
+    }
+
 
 }
