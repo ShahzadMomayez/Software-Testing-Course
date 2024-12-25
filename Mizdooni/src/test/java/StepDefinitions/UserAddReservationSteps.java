@@ -1,19 +1,16 @@
 package StepDefinitions;
 
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import mizdooni.model.Reservation;
+import mizdooni.model.Restaurant;
+import mizdooni.model.User;
 import java.time.LocalDateTime;
-import mizdooni.model.*;
-import io.cucumber.java.en.*;
-import static org.junit.Assert.*;
-import java.time.LocalDateTime;
+import static org.junit.Assert.assertEquals;
 
 
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.List;
-
-import static org.junit.Assert.*;
-
-public class UserSteps {
+public class UserAddReservationSteps {
 
 
     private User user;

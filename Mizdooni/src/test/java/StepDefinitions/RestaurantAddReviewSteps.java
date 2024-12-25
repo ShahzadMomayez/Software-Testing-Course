@@ -1,17 +1,18 @@
 package StepDefinitions;
 
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
-import mizdooni.model.*;
 import io.cucumber.java.After;
-import static org.junit.Assert.*;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import mizdooni.model.*;
+
 import java.time.LocalDateTime;
-import static org.junit.Assert.assertEquals;
 import java.time.LocalTime;
 
-public class RestaurantSteps {
+import static org.junit.Assert.assertEquals;
+
+
+public class RestaurantAddReviewSteps {
 
     private Restaurant restaurant;
     private User customer;
@@ -25,8 +26,6 @@ public class RestaurantSteps {
         LocalTime endTime = LocalTime.now().plusHours(9);
         restaurant = new Restaurant(restaurantName, manager, "Fast Food", startTime, endTime, "I have no idea about this", new Address("Iran", "Tehran", "Kargar"), null);
     }
-
-
 
     @Given("the restaurant has a customer {string} who adds a review")
     public void theRestaurantHasACustomerWhoAddsAReview(String customerName) {

@@ -5,10 +5,6 @@ import io.cucumber.junit.CucumberOptions;
 import org.junit.runner.RunWith;
 
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
-
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/resources/Features",
@@ -17,5 +13,5 @@ import org.junit.runner.RunWith;
         monochrome = true
 )
 
-public class RunRestaurantCucumberTest {
+public class RunCucumberTest {
 }
