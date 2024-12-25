@@ -70,9 +70,8 @@ public class RestaurantAverageRatingSteps {
         assertEquals(expectedOverallRating, restaurant.getAverageRating().overall, 0.1);
     }
     @After
-    public void setup() {
+    public void removeTail() {
         restaurant = null;
-
     }
 }
 
