@@ -1,23 +1,14 @@
 package StepDefinitions;
 
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import mizdooni.model.*;
-
+import io.cucumber.java.After;
 import static org.junit.Assert.*;
-
 import java.time.LocalDateTime;
-
-
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
-import mizdooni.model.*;
-
 import static org.junit.Assert.assertEquals;
-
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class RestaurantSteps {
@@ -26,6 +17,7 @@ public class RestaurantSteps {
     private User customer;
     private Review review;
 
+
     @Given("a restaurant {string} with a manager {string}")
     public void aRestaurantWithManager(String restaurantName, String managerName) {
         User manager = new User(managerName, "EOT-x", null, null, User.Role.manager);
@@ -33,6 +25,8 @@ public class RestaurantSteps {
         LocalTime endTime = LocalTime.now().plusHours(9);
         restaurant = new Restaurant(restaurantName, manager, "Fast Food", startTime, endTime, "I have no idea about this", new Address("Iran", "Tehran", "Kargar"), null);
     }
+
+
 
     @Given("the restaurant has a customer {string} who adds a review")
     public void theRestaurantHasACustomerWhoAddsAReview(String customerName) {
@@ -54,5 +48,12 @@ public class RestaurantSteps {
     @Then("the restaurant's star count should be {int}")
     public void theRestaurantStarCountShouldBe(int expectedStarCount) {
         assertEquals(expectedStarCount, restaurant.getStarCount());
+    }
+
+    @After
+    public void setup() {
+        restaurant = null;
+        customer = null;
+        review = null;
     }
 }
