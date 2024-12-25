@@ -37,6 +37,7 @@ public class User {
         reservations.add(reservation);
     }
 
+
     public boolean checkReserved(Restaurant restaurant) {
         return reservations.stream().anyMatch(r -> !r.isCancelled() &&
                 r.getDateTime().isBefore(LocalDateTime.now()) &&

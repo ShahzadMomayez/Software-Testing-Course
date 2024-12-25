@@ -122,6 +122,9 @@ public class RestaurantTest {
         assertEquals(restaurant.getMaxSeatsNumber(), expected);
     }
 
+
+
+
     @After
     public void remove_test_tail() {
         restaurant = null;

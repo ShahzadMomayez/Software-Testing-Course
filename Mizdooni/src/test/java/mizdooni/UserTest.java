@@ -6,6 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
 
+
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,7 +29,7 @@ public class UserTest {
     private Reservation reservation;
 
     @BeforeEach
-    void before_each() {
+    public void before_each() {
         LocalDateTime reservationTime = LocalDateTime.now();
         reservationTime = reservationTime.plusHours(1);
 
@@ -34,35 +41,35 @@ public class UserTest {
     }
 
     @Test
-    void add_new_reservation_successfully() {
+    public void add_new_reservation_successfully() {
         assertEquals(user.getReservations().size(), 1);
         assertEquals(user.getReservations().get(0), reservation);
     }
 
     @Test
-    void check_password_returns_false_with_different_string() {
+    public void check_password_returns_false_with_different_string() {
         assertFalse(user.checkPassword("Java"));
     }
 
     @Test
-    void check_password_returns_true_with_same_string() {
+    public void check_password_returns_true_with_same_string() {
         assertFalse(user.checkPassword("Java"));
     }
 
     @Test
-    void check_reserved_test_reserved_one_day_after_now_returns_false() {
+    public void check_reserved_test_reserved_one_day_after_now_returns_false() {
         assertFalse(user.checkReserved(restaurant));
     }
 
     @Test
-    void check_reserved_before_now_returns_true() {
+    public void check_reserved_before_now_returns_true() {
         Reservation new_reservation = new Reservation(user, restaurant, null, LocalDateTime.now().plusDays(-1));
         user.addReservation(new_reservation);
         assertTrue(user.checkReserved(restaurant));
     }
 
-    @After
-    public void remove_test_tail() {
+    @AfterEach
+     void remove_test_tail() {
         user = null;
         restaurant = null;
         reservation = null;
