@@ -92,7 +92,7 @@ public class RestaurantAverageRatingSteps {
     }
 
     @Given("the following reviews exist:")
-    public void theFollowingReviewsExist(io.cucumber.datatable.DataTable dataTable) {
+    public void githeFollowingReviewsExist(io.cucumber.datatable.DataTable dataTable) {
         List<Map<String, String>> rows = dataTable.asMaps();
         for (Map<String, String> row : rows) {
             String username = row.get("User");
