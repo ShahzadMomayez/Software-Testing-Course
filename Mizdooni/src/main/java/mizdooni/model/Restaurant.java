@@ -52,6 +52,7 @@ public class Restaurant {
         reviews.add(review);
     }
 
+
     public Rating getAverageRating() {
         Rating average = new Rating();
 

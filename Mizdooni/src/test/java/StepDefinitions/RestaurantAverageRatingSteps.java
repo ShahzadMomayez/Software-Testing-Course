@@ -1,31 +1,28 @@
 package StepDefinitions;
-import io.cucumber.java.Before;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
+
+import io.cucumber.java.en.*;
 import mizdooni.model.*;
 import static org.junit.Assert.*;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import io.cucumber.java.Before;
-import io.cucumber.java.After;
+import java.util.List;
+import java.util.Map;
 
 public class RestaurantAverageRatingSteps {
-
     private Restaurant restaurant;
 
 
     @Given("a restaurant {string} with a manager {string} for average rating")
     public void aRestaurantWithManagerAverageRating(String restaurantName, String managerName) {
-        User manager = new User(managerName, "EOT-x", null, null, User.Role.manager);
+        User manager = new User(managerName, "password", managerName + "@example.com", null, User.Role.manager);
         LocalTime startTime = LocalTime.now();
         LocalTime endTime = LocalTime.now().plusHours(9);
-        restaurant = new Restaurant(restaurantName, manager, "Fast Food", startTime, endTime, "I have no idea about this", new Address("Iran", "Tehran", "Kargar"), null);
+        restaurant = new Restaurant(restaurantName, manager, "Fast Food", startTime, endTime, "Sample description", new Address("Iran", "Tehran", "Kargar"), null);
     }
 
-    @Given("the restaurant has the following reviews:")
-    public void theRestaurantHasTheFollowingReviews(io.cucumber.datatable.DataTable dataTable) {
-        for (java.util.Map<String, String> row : dataTable.asMaps()) {
+    @Given("the restaurant has reviews for average rating:")
+    public void theRestaurantHasReviewsForAverageRating(io.cucumber.datatable.DataTable dataTable) {
+        for (Map<String, String> row : dataTable.asMaps()) {
             String username = row.get("user");
             double food = Double.parseDouble(row.get("food"));
             double service = Double.parseDouble(row.get("service"));
@@ -39,7 +36,7 @@ public class RestaurantAverageRatingSteps {
             rating.service = service;
             rating.ambiance = ambiance;
             rating.overall = overall;
-            Review review = new Review(user, rating, comment, LocalDateTime.now().plusDays(-1));
+            Review review = new Review(user, rating, comment, LocalDateTime.now().minusDays(1));
 
             restaurant.addReview(review);
         }
@@ -47,7 +44,7 @@ public class RestaurantAverageRatingSteps {
 
     @When("the average rating is calculated")
     public void theAverageRatingIsCalculated() {
-        // calculation happens in the steps below.
+        // Calculation is already performed by the `getAverageRating` method.
     }
 
     @Then("the average food rating should be {double}")
@@ -69,10 +66,55 @@ public class RestaurantAverageRatingSteps {
     public void theAverageOverallRatingShouldBe(Double expectedOverallRating) {
         assertEquals(expectedOverallRating, restaurant.getAverageRating().overall, 0.1);
     }
-    @After
-    public void setup() {
-        restaurant = null;
+
+
+
+    @Then("the average ratings should be:")
+    public void theAverageRatingsShouldBe(io.cucumber.datatable.DataTable dataTable) {
+        Rating average = restaurant.getAverageRating();
+        List<Map<String, String>> rows = dataTable.asMaps();
+        for (Map<String, String> row : rows) {
+            assertEquals(Double.parseDouble(row.get("Food")), average.food, 0.01);
+            assertEquals(Double.parseDouble(row.get("Service")), average.service, 0.01);
+            assertEquals(Double.parseDouble(row.get("Ambiance")), average.ambiance, 0.01);
+            assertEquals(Double.parseDouble(row.get("Overall")), average.overall, 0.01);
+        }
+    }
+
+
+
+
+    ///
+    @Given("a restaurant {string} managed by user {string} for average rating")
+    public void aRestaurantManagedByUserForAverageRating(String restaurantName, String managerName) {
+        User manager = new User(managerName, "password", managerName + "@example.com", null, User.Role.manager);
+        restaurant = new Restaurant(restaurantName, manager, "Fine Dining", null, null, "Great ambiance", null, null);
+    }
+
+    @Given("the following reviews exist:")
+    public void theFollowingReviewsExist(io.cucumber.datatable.DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps();
+        for (Map<String, String> row : rows) {
+            String username = row.get("User");
+            double food = Double.parseDouble(row.get("Food"));
+            double service = Double.parseDouble(row.get("Service"));
+            double ambiance = Double.parseDouble(row.get("Ambiance"));
+            double overall = Double.parseDouble(row.get("Overall"));
+
+            User user = new User(username, "password", username + "@example.com", null, User.Role.client);
+            Rating rating = new Rating();
+            rating.food = food;
+            rating.service = service;
+            rating.ambiance = ambiance;
+            rating.overall = overall;
+
+            Review review = new Review(user, rating, "Sample comment", null);
+            restaurant.addReview(review);
+        }
+    }
+
+    @When("I calculate the average rating of the restaurant")
+    public void iCalculateTheAverageRatingOfTheRestaurant() {
 
     }
 }
-
