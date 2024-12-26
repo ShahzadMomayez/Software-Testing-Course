@@ -69,6 +69,7 @@ public class RestaurantAverageRatingSteps {
 
 
 
+
     @Then("the average ratings should be:")
     public void theAverageRatingsShouldBe(io.cucumber.datatable.DataTable dataTable) {
         Rating average = restaurant.getAverageRating();
@@ -80,8 +81,6 @@ public class RestaurantAverageRatingSteps {
             assertEquals(Double.parseDouble(row.get("Overall")), average.overall, 0.01);
         }
     }
-
-
 
 
     ///
@@ -114,7 +113,6 @@ public class RestaurantAverageRatingSteps {
     }
 
     @When("I calculate the average rating of the restaurant")
-    public void iCalculateTheAverageRatingOfTheRestaurant() {
+    public void iCalculateTheAverageRatingOfTheRestaurant() {}
 
-    }
 }
